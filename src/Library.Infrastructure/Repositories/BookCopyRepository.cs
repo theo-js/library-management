@@ -1,4 +1,5 @@
 using System;
+using Library.Application.Abstractions.Persistence;
 using Library.Domain.Entities;
 using Library.Infrastructure.Persistence;
 using Library.Infrastructure.Persistence.Mappers;
@@ -6,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Library.Infrastructure.Repositories;
 
-public class BookCopyRepository(AppDbContext dbContext)
+public class BookCopyRepository(AppDbContext dbContext) : IBookCopyRepository
 {
     public async Task<BookCopy?> GetByIdAsync(Guid bookCopyId, CancellationToken cancellationToken)
     {
@@ -25,5 +26,26 @@ public class BookCopyRepository(AppDbContext dbContext)
         var activeBorrowing = bookCopyEntity.BorrowingsHistory.SingleOrDefault();
 
         return bookCopyEntity.ToDomain(activeBorrowing);
+    }
+
+    public async Task<IReadOnlyCollection<BookCopy>> GetByBookIdAsync(
+        Guid bookId,
+        CancellationToken cancellationToken
+    )
+    {
+        return await dbContext
+            .BookCopies.Where((bookCopyEntity) => bookCopyEntity.BookId == bookId)
+            .Include(
+                // W/ active (not returned) borrowing
+                (bookCopyEntity) =>
+                    bookCopyEntity.BorrowingsHistory.Where(
+                        (borrowing) => borrowing.ReturnedAt == null
+                    )
+            )
+            .Select(
+                (bookCopyEntity) =>
+                    bookCopyEntity.ToDomain(bookCopyEntity.BorrowingsHistory.SingleOrDefault())
+            )
+            .ToListAsync(cancellationToken);
     }
 }

@@ -1,5 +1,6 @@
 using Library.Domain.Common;
 using Library.Domain.ValueObjects;
+using Library.Domain.ValueObjects.BookCopyAvailabilityStatus;
 
 namespace Library.Domain.Entities;
 

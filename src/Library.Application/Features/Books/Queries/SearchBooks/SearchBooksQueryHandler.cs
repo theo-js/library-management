@@ -9,9 +9,12 @@ namespace Library.Application.Features.Books.Queries.SearchBooks;
 public class SearchBooksQueryHandler(
     SearchBooksQueryValidator validator,
     IBookRepository bookRepository
-) : IQueryHandler<SearchBooksQuery, PagedResult<BookDto>>
+) : IQueryHandler<SearchBooksQuery, PagedResult<BookListItemDto>>
 {
-    public async Task<PagedResult<BookDto>> Handle(SearchBooksQuery query, CancellationToken ct)
+    public async Task<PagedResult<BookListItemDto>> Handle(
+        SearchBooksQuery query,
+        CancellationToken ct
+    )
     {
         await validator.ValidateAndThrowAsync(query, cancellationToken: ct);
 
@@ -27,6 +30,6 @@ public class SearchBooksQueryHandler(
             ct
         );
 
-        return pagedResult.Map(b => BookDto.From(b));
+        return pagedResult.Map(b => BookListItemDto.From(b));
     }
 }

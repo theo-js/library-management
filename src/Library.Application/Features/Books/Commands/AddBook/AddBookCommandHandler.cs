@@ -9,9 +9,9 @@ public class AddBookCommandHandler(
     IBookRepository bookRepository,
     IUnitOfWork unitOfWork,
     AddBookCommandValidator validator
-) : ICommandHandler<AddBookCommand, BookDto>
+) : ICommandHandler<AddBookCommand, BookDetailsDto>
 {
-    public async Task<BookDto> Handle(AddBookCommand command, CancellationToken ct)
+    public async Task<BookDetailsDto> Handle(AddBookCommand command, CancellationToken ct)
     {
         await validator.ValidateAsync(command, ct);
 
@@ -26,6 +26,6 @@ public class AddBookCommandHandler(
         bookRepository.Add(book);
         await unitOfWork.SaveChangesAsync(ct);
 
-        return BookDto.From(book);
+        return BookDetailsDto.From(book, false);
     }
 }

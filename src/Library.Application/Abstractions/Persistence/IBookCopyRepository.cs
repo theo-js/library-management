@@ -1,0 +1,14 @@
+using System;
+using Library.Domain.Entities;
+
+namespace Library.Application.Abstractions.Persistence;
+
+public interface IBookCopyRepository
+{
+    public Task<BookCopy?> GetByIdAsync(Guid bookCopyId, CancellationToken cancellationToken);
+
+    public Task<IReadOnlyCollection<BookCopy>> GetByBookIdAsync(
+        Guid bookId,
+        CancellationToken cancellationToken
+    );
+}

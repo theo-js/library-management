@@ -18,7 +18,7 @@ public class BooksController(
 ) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<PagedResult<BookDto>>> SearchAllBooks(
+    public async Task<ActionResult<PagedResult<BookListItemDto>>> SearchAllBooks(
         [FromHeader(Name = "X-Page")] string? page,
         [FromHeader(Name = "X-Page-Size")] string? pageSize,
         [FromQuery(Name = "s")] string? searchTerm,
@@ -42,7 +42,7 @@ public class BooksController(
 
     [HttpGet]
     [Route("{bookId:Guid}")]
-    public async Task<ActionResult<BookDto>> GetBookDetails(
+    public async Task<ActionResult<BookDetailsDto>> GetBookDetails(
         Guid bookId,
         CancellationToken cancellationToken
     )
@@ -56,7 +56,7 @@ public class BooksController(
     }
 
     [HttpPost]
-    public Task<BookDto> AddBook([FromBody] AddBookCommand command, CancellationToken ct)
+    public Task<BookDetailsDto> AddBook([FromBody] AddBookCommand command, CancellationToken ct)
     {
         return addBookCommandHandler.Handle(command, ct);
     }

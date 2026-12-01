@@ -1,5 +1,5 @@
 using Library.Domain.Common;
-using Library.Domain.ValueObjects.BookCopyStatus;
+using Library.Domain.ValueObjects.BookCopyAvailabilityStatus;
 
 namespace Library.Domain.Entities;
 
@@ -9,15 +9,15 @@ public class BookCopy
 {
     private readonly BookBorrowing? ActiveBorrowing;
 
-    private BookCopyStatus GetCurrentStatus()
+    private BookCopyAvailabilityStatus GetCurrentAvailabilityStatus()
     {
         if (ActiveBorrowing is not null)
-            return new BookCopyStatusBorrowed(ActiveBorrowing);
+            return new BookCopyAvailabilityStatusBorrowed(ActiveBorrowing);
 
-        return new BookCopyStatusAvailable();
+        return new BookCopyAvailabilityStatusAvailable();
     }
 
-    public BookCopyStatus CurrentStatus => GetCurrentStatus();
+    public BookCopyAvailabilityStatus CurrentAvailabilityStatus => GetCurrentAvailabilityStatus();
 
     private BookCopy(BookCopyProps props)
         : base(props)
