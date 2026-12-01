@@ -13,7 +13,6 @@ public static class BookMapper
                 Author = bookEntity.Author,
                 IsbnNumber = bookEntity.IsbnNumber,
                 Title = bookEntity.Title,
-                Copies = [.. bookEntity.Copies.Select(c => c.ToDomain())],
             }
         );
 
@@ -24,6 +23,5 @@ public static class BookMapper
             Title = book.Title,
             Author = book.Author,
             IsbnNumber = book.IsbnNumber.Value,
-            Copies = [.. book.Copies.Select(c => c.ToPersistence())],
         };
 }

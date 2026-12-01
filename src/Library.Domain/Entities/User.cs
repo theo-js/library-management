@@ -3,7 +3,7 @@ using Library.Domain.ValueObjects;
 
 namespace Library.Domain.Entities;
 
-public class User : Entity, IEntity<User, UserProps, UserReconstitutionProps>
+public class User : Entity, IEntity<User, UserProps, UserCreationProps, UserReconstitutionProps>
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
@@ -15,7 +15,7 @@ public class User : Entity, IEntity<User, UserProps, UserReconstitutionProps>
         EmailAddress = new(props.EmailAddress);
     }
 
-    public static User Create(UserProps props) => new(props);
+    public static User Create(UserCreationProps props) => new(props);
 
     public static User Reconstitute(UserReconstitutionProps props) => new(props);
 }
@@ -24,6 +24,8 @@ public record class UserProps : IEntityProps
 {
     public required string EmailAddress { get; set; }
 }
+
+public record class UserCreationProps : UserProps, IEntityCreationProps { }
 
 public record class UserReconstitutionProps : UserProps, IEntityReconstitutionProps
 {

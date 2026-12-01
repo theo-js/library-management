@@ -27,12 +27,6 @@ public class SearchBooksQueryHandler(
             ct
         );
 
-        return pagedResult.Map(b => new BookDto(
-            b.Id,
-            b.Title,
-            b.Author,
-            b.IsbnNumber.Value,
-            [.. b.Copies.Select(c => new BookCopyDto(c.Id))]
-        ));
+        return pagedResult.Map(b => BookDto.From(b));
     }
 }

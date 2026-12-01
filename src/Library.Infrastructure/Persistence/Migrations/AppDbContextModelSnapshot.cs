@@ -34,17 +34,20 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("BorrowerId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateOnly>("BorrowingEndDate")
-                        .HasColumnType("date");
-
-                    b.Property<DateOnly>("BorrowingStartDate")
-                        .HasColumnType("date");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<Guid?>("CreatedByUserId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly>("ExpectedReturnDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("ReturnedAt")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("StartedAt")
+                        .HasColumnType("date");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
