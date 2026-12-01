@@ -14,11 +14,8 @@ public class BookCopyRepository(AppDbContext dbContext)
             .BookCopies.AsNoTracking()
             .Where((copy) => copy.Id == bookCopyId)
             .Include(
-                // W/ active borrowing
-                (copy) =>
-                    copy
-                        .BorrowingsHistory.Where((borrowing) => borrowing.ReturnedAt == null)
-                        .FirstOrDefault()
+                // W/ active (not returned) borrowing
+                (copy) => copy.BorrowingsHistory.Where((borrowing) => borrowing.ReturnedAt == null)
             )
             .FirstOrDefaultAsync(cancellationToken);
 
