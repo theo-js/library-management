@@ -7,7 +7,7 @@ using Library.Application.Features.Books.Librarian.Queries.GetBookById;
 using Library.Application.Features.Books.Librarian.Queries.SearchBooks;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Library.Http.Controllers.Books;
+namespace Library.Http.Librarian.Api.Controllers.Books;
 
 [Route("books")]
 [ApiController]
@@ -37,7 +37,6 @@ public class BooksController(
             cancellationToken
         );
 
-        // Response.Headers.AttachPagedResult(pagedResult);
         return Ok(pagedResult);
     }
 

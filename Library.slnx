@@ -2,7 +2,13 @@
   <Folder Name="/src/">
     <Project Path="src/Library.Application/Library.Application.csproj" />
     <Project Path="src/Library.Domain/Library.Domain.csproj" />
-    <Project Path="src/Library.Http/Library.Http.csproj" />
     <Project Path="src/Library.Infrastructure/Library.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Library.Http/">
+    <Project Path="src/Library.Http/Catalog.Api/Library.Http.Catalog.Api.csproj" />
+    <Project Path="src/Library.Http/Librarian.Api/Library.Http.Librarian.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Library.Http/Common/">
+    <Project Path="src/Library.Http/Common/Library.Http.Common.csproj" />
   </Folder>
 </Solution>

@@ -1,4 +1,4 @@
-namespace Library.Http.Common.Headers;
+namespace Library.Http.Common.Objects.Headers;
 
 public static class PaginationHeaders
 {

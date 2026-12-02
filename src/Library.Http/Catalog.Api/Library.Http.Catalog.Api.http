@@ -1,0 +1,27 @@
+@host = http://localhost:9000
+
+### Get all books with pagination
+# GET {{host}}/books?s=lemony&c=author
+GET {{host}}/books
+Accept: application/json
+X-Page: 1
+X-Page-Size: 10
+
+### Get book by id
+GET {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718
+Accept: application/json
+
+
+### Add new book
+POST {{host}}/books
+Content-Type: application/json
+
+{
+    "title": "Les Misérables",
+    "author": "Victor Hugo",
+    "isbnNumber": "2010008995"
+}
+
+### Delete a book (soft delete)
+DELETE {{host}}/books/a4768219-ed5b-419e-b5d3-53d33cc68ff1
+

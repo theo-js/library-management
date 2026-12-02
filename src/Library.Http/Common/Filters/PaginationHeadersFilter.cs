@@ -1,9 +1,9 @@
 using Library.Application.Common.Interfaces;
-using Library.Http.Common.Headers;
+using Library.Http.Common.Objects.Headers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace Library.Http.Filters;
+namespace Library.Http.Common.Filters;
 
 public class PaginationHeadersFilter : IAsyncResultFilter
 {

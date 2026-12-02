@@ -1,16 +1,15 @@
 using Library.Application;
-using Library.Http;
-using Library.Http.Common.Headers;
-using Library.Http.Filters;
+using Library.Http.Common;
+using Library.Http.Common.Objects.Headers;
 using Library.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder
     .Services.AddOpenApi()
-    .AddLibrarianApplication()
+    .AddCatalogApplication()
     .AddInfrastructure(builder.Configuration)
-    .AddApiServices()
+    .AddCommonApiServices()
     .AddCors(options =>
     {
         if (builder.Environment.IsDevelopment())
@@ -23,10 +22,6 @@ builder
                 policy.WithExposedHeaders(PaginationHeaders.All);
             });
         }
-    })
-    .AddControllers(options =>
-    {
-        options.Filters.AddService<PaginationHeadersFilter>();
     });
 
 var app = builder.Build();
