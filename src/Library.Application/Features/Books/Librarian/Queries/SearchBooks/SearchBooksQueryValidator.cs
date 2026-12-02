@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Library.Application.Features.Books.Queries.SearchBooks;
+namespace Library.Application.Features.Books.Librarian.Queries.SearchBooks;
 
 public class SearchBooksQueryValidator : AbstractValidator<SearchBooksQuery>
 {

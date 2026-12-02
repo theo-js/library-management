@@ -1,7 +1,7 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Common.Interfaces;
 
-namespace Library.Application.Features.Books.Commands.DeleteBook;
+namespace Library.Application.Features.Books.Librarian.Commands.DeleteBook;
 
 public class DeleteBookCommandHandler(IBookRepository bookRepository, IUnitOfWork unitOfWork)
     : ICommandHandler<DeleteBookCommand, bool>

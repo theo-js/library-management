@@ -2,16 +2,17 @@ using FluentValidation;
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Common.Interfaces;
 using Library.Application.Common.Models;
-using Library.Application.Features.Books.Dtos;
+using Library.Application.Features.Books.Catalog.Dtos;
+using Library.Application.Features.Books.Common.Queries.SearchBooks;
 
-namespace Library.Application.Features.Books.Queries.SearchBooks;
+namespace Library.Application.Features.Books.Catalog.Queries.SearchBooks;
 
 public class SearchBooksQueryHandler(
     SearchBooksQueryValidator validator,
     IBookRepository bookRepository
-) : IQueryHandler<SearchBooksQuery, PagedResult<BookListItemDto>>
+) : IQueryHandler<SearchBooksQuery, PagedResult<BookListItemCatalogDto>>
 {
-    public async Task<PagedResult<BookListItemDto>> Handle(
+    public async Task<PagedResult<BookListItemCatalogDto>> Handle(
         SearchBooksQuery query,
         CancellationToken ct
     )
@@ -30,6 +31,6 @@ public class SearchBooksQueryHandler(
             ct
         );
 
-        return pagedResult.Map(b => BookListItemDto.From(b));
+        return pagedResult.Map(b => BookListItemCatalogDto.From(b));
     }
 }

@@ -1,6 +1,6 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Common.Models;
-using Library.Application.Features.Books.Queries.SearchBooks;
+using Library.Application.Features.Books.Common.Queries.SearchBooks;
 using Library.Domain.Entities;
 using Library.Infrastructure.Extensions;
 using Library.Infrastructure.Persistence;

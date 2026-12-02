@@ -1,8 +1,8 @@
 using Library.Domain.Entities;
 
-namespace Library.Application.Features.Books.Dtos;
+namespace Library.Application.Features.Books.Librarian.Dtos;
 
-public record class BookDetailsDto(
+public record class BookDetailsLibrarianDto(
     Guid Id,
     string Title,
     string Author,
@@ -10,7 +10,7 @@ public record class BookDetailsDto(
     bool IsCurrentlyAvailable
 )
 {
-    public static BookDetailsDto From(Book book, bool isCurrentlyAvailable) =>
+    public static BookDetailsLibrarianDto From(Book book, bool isCurrentlyAvailable) =>
         new(
             Id: book.Id,
             Title: book.Title,

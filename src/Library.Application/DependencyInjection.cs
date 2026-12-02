@@ -1,21 +1,31 @@
 using FluentValidation;
-using Library.Application.Features.Books.Commands.AddBook;
-using Library.Application.Features.Books.Commands.DeleteBook;
-using Library.Application.Features.Books.Queries.GetBookById;
-using Library.Application.Features.Books.Queries.SearchBooks;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.Application;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddApplication(this IServiceCollection services)
+    private static IServiceCollection AddCommonApplication(this IServiceCollection services)
     {
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
-        services.AddScoped<SearchBooksQueryHandler>();
-        services.AddScoped<GetBookByIdQueryHandler>();
-        services.AddScoped<AddBookCommandHandler>();
-        services.AddScoped<DeleteBookCommandHandler>();
         return services;
+    }
+
+    public static IServiceCollection AddCatalogApplication(this IServiceCollection services)
+    {
+        return services
+            .AddCommonApplication()
+            .AddScoped<Features.Books.Catalog.Queries.SearchBooks.SearchBooksQueryHandler>()
+            .AddScoped<Features.Books.Catalog.Queries.GetBookById.GetBookByIdQueryHandler>();
+    }
+
+    public static IServiceCollection AddLibrarianApplication(this IServiceCollection services)
+    {
+        return services
+            .AddCommonApplication()
+            .AddScoped<Features.Books.Librarian.Queries.SearchBooks.SearchBooksQueryHandler>()
+            .AddScoped<Features.Books.Librarian.Queries.GetBookById.GetBookByIdQueryHandler>()
+            .AddScoped<Features.Books.Librarian.Commands.AddBook.AddBookCommandHandler>()
+            .AddScoped<Features.Books.Librarian.Commands.DeleteBook.DeleteBookCommandHandler>();
     }
 }

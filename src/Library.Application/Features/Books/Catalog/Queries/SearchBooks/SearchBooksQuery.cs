@@ -1,4 +1,6 @@
-namespace Library.Application.Features.Books.Queries.SearchBooks;
+using Library.Application.Features.Books.Common.Queries.SearchBooks;
+
+namespace Library.Application.Features.Books.Catalog.Queries.SearchBooks;
 
 public sealed record class SearchBooksQuery
 {

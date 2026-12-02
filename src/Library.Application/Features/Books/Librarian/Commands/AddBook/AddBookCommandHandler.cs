@@ -1,17 +1,17 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Common.Interfaces;
-using Library.Application.Features.Books.Dtos;
+using Library.Application.Features.Books.Librarian.Dtos;
 using Library.Domain.Entities;
 
-namespace Library.Application.Features.Books.Commands.AddBook;
+namespace Library.Application.Features.Books.Librarian.Commands.AddBook;
 
 public class AddBookCommandHandler(
     IBookRepository bookRepository,
     IUnitOfWork unitOfWork,
     AddBookCommandValidator validator
-) : ICommandHandler<AddBookCommand, BookDetailsDto>
+) : ICommandHandler<AddBookCommand, BookDetailsLibrarianDto>
 {
-    public async Task<BookDetailsDto> Handle(AddBookCommand command, CancellationToken ct)
+    public async Task<BookDetailsLibrarianDto> Handle(AddBookCommand command, CancellationToken ct)
     {
         await validator.ValidateAsync(command, ct);
 
@@ -26,6 +26,6 @@ public class AddBookCommandHandler(
         bookRepository.Add(book);
         await unitOfWork.SaveChangesAsync(ct);
 
-        return BookDetailsDto.From(book, false);
+        return BookDetailsLibrarianDto.From(book, false);
     }
 }

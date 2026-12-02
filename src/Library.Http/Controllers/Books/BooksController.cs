@@ -1,9 +1,10 @@
 using Library.Application.Common.Models;
-using Library.Application.Features.Books.Commands.AddBook;
-using Library.Application.Features.Books.Commands.DeleteBook;
-using Library.Application.Features.Books.Dtos;
-using Library.Application.Features.Books.Queries.GetBookById;
-using Library.Application.Features.Books.Queries.SearchBooks;
+using Library.Application.Features.Books.Common.Queries.SearchBooks;
+using Library.Application.Features.Books.Librarian.Commands.AddBook;
+using Library.Application.Features.Books.Librarian.Commands.DeleteBook;
+using Library.Application.Features.Books.Librarian.Dtos;
+using Library.Application.Features.Books.Librarian.Queries.GetBookById;
+using Library.Application.Features.Books.Librarian.Queries.SearchBooks;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Library.Http.Controllers.Books;
@@ -18,7 +19,7 @@ public class BooksController(
 ) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<PagedResult<BookListItemDto>>> SearchAllBooks(
+    public async Task<ActionResult<PagedResult<BookListItemLibrarianDto>>> SearchAllBooks(
         [FromHeader(Name = "X-Page")] string? page,
         [FromHeader(Name = "X-Page-Size")] string? pageSize,
         [FromQuery(Name = "s")] string? searchTerm,
@@ -42,7 +43,7 @@ public class BooksController(
 
     [HttpGet]
     [Route("{bookId:Guid}")]
-    public async Task<ActionResult<BookDetailsDto>> GetBookDetails(
+    public async Task<ActionResult<BookDetailsLibrarianDto>> GetBookDetails(
         Guid bookId,
         CancellationToken cancellationToken
     )
@@ -56,7 +57,10 @@ public class BooksController(
     }
 
     [HttpPost]
-    public Task<BookDetailsDto> AddBook([FromBody] AddBookCommand command, CancellationToken ct)
+    public Task<BookDetailsLibrarianDto> AddBook(
+        [FromBody] AddBookCommand command,
+        CancellationToken ct
+    )
     {
         return addBookCommandHandler.Handle(command, ct);
     }

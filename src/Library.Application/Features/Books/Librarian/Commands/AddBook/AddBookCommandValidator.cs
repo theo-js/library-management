@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Library.Application.Features.Books.Commands.AddBook;
+namespace Library.Application.Features.Books.Librarian.Commands.AddBook;
 
 public class AddBookCommandValidator : AbstractValidator<AddBookCommand>
 {

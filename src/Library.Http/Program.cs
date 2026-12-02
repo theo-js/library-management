@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder
     .Services.AddOpenApi()
-    .AddApplication()
+    .AddLibrarianApplication()
     .AddInfrastructure(builder.Configuration)
     .AddApiServices()
     .AddCors(options =>
