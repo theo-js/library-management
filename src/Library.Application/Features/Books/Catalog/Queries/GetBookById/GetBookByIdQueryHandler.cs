@@ -1,15 +1,15 @@
 using Library.Application.Abstractions.Persistence;
-using Library.Application.Common.Interfaces;
 using Library.Application.Features.Books.Catalog.Dtos;
 using Library.Domain.Entities;
 using Library.Domain.ValueObjects.BookCopyAvailabilityStatus;
+using MediatR;
 
 namespace Library.Application.Features.Books.Catalog.Queries.GetBookById;
 
 public class GetBookByIdQueryHandler(
     IBookRepository bookRepository,
     IBookCopyRepository bookCopyRepository
-) : IQueryHandler<GetBookByIdQuery, BookDetailsCatalogDto?>
+) : IRequestHandler<GetBookByIdQuery, BookDetailsCatalogDto?>
 {
     public async Task<BookDetailsCatalogDto?> Handle(GetBookByIdQuery query, CancellationToken ct)
     {

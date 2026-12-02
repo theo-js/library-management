@@ -7,8 +7,11 @@ public static class DependencyInjection
 {
     private static IServiceCollection AddCommonApplication(this IServiceCollection services)
     {
-        services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
-        return services;
+        return services
+            .AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly)
+            .AddMediatR(cfg =>
+                cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly)
+            );
     }
 
     public static IServiceCollection AddCatalogApplication(this IServiceCollection services)

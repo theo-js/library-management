@@ -1,8 +1,11 @@
+using Library.Application.Common.Models;
 using Library.Application.Features.Books.Common.Queries.SearchBooks;
+using Library.Application.Features.Books.Librarian.Dtos;
+using MediatR;
 
 namespace Library.Application.Features.Books.Librarian.Queries.SearchBooks;
 
-public sealed record class SearchBooksQuery
+public sealed record class SearchBooksQuery : IRequest<PagedResult<BookListItemLibrarianDto>>
 {
     private const int DEFAULT_PAGE = 1;
     private const int DEFAULT_PAGE_SIZE = 10;

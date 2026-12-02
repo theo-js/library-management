@@ -5,18 +5,14 @@ using Library.Application.Features.Books.Librarian.Commands.DeleteBook;
 using Library.Application.Features.Books.Librarian.Dtos;
 using Library.Application.Features.Books.Librarian.Queries.GetBookById;
 using Library.Application.Features.Books.Librarian.Queries.SearchBooks;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Library.Http.Librarian.Api.Controllers.Books;
 
 [Route("books")]
 [ApiController]
-public class BooksController(
-    SearchBooksQueryHandler searchBooksQueryHandler,
-    GetBookByIdQueryHandler getBookByIdQueryHandler,
-    AddBookCommandHandler addBookCommandHandler,
-    DeleteBookCommandHandler deleteBookCommandHandler
-) : ControllerBase
+public class BooksController(ISender sender) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<PagedResult<BookListItemLibrarianDto>>> SearchAllBooks(
@@ -27,7 +23,7 @@ public class BooksController(
         CancellationToken cancellationToken
     )
     {
-        var pagedResult = await searchBooksQueryHandler.Handle(
+        var pagedResult = await sender.Send(
             new SearchBooksQuery(
                 string.IsNullOrEmpty(page) ? null : int.Parse(page),
                 string.IsNullOrEmpty(pageSize) ? null : int.Parse(pageSize),
@@ -47,7 +43,7 @@ public class BooksController(
         CancellationToken cancellationToken
     )
     {
-        var bookResponse = await getBookByIdQueryHandler.Handle(new(bookId), cancellationToken);
+        var bookResponse = await sender.Send(new GetBookByIdQuery(bookId), cancellationToken);
 
         if (bookResponse is null)
             return NotFound();
@@ -61,15 +57,15 @@ public class BooksController(
         CancellationToken ct
     )
     {
-        return addBookCommandHandler.Handle(command, ct);
+        return sender.Send(command, ct);
     }
 
     [HttpDelete]
     [Route("{bookId:Guid}")]
     public async Task<ActionResult> DeleteBook(Guid bookId, CancellationToken cancellationToken)
     {
-        bool hasDeletedSuccessfully = await deleteBookCommandHandler.Handle(
-            new(bookId),
+        bool hasDeletedSuccessfully = await sender.Send(
+            new DeleteBookCommand(bookId),
             cancellationToken
         );
         if (!hasDeletedSuccessfully)

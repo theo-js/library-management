@@ -1,16 +1,16 @@
 using FluentValidation;
 using Library.Application.Abstractions.Persistence;
-using Library.Application.Common.Interfaces;
 using Library.Application.Common.Models;
 using Library.Application.Features.Books.Catalog.Dtos;
 using Library.Application.Features.Books.Common.Queries.SearchBooks;
+using MediatR;
 
 namespace Library.Application.Features.Books.Catalog.Queries.SearchBooks;
 
 public class SearchBooksQueryHandler(
     SearchBooksQueryValidator validator,
     IBookRepository bookRepository
-) : IQueryHandler<SearchBooksQuery, PagedResult<BookListItemCatalogDto>>
+) : IRequestHandler<SearchBooksQuery, PagedResult<BookListItemCatalogDto>>
 {
     public async Task<PagedResult<BookListItemCatalogDto>> Handle(
         SearchBooksQuery query,

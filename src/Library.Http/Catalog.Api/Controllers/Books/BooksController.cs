@@ -3,16 +3,14 @@ using Library.Application.Features.Books.Catalog.Dtos;
 using Library.Application.Features.Books.Catalog.Queries.GetBookById;
 using Library.Application.Features.Books.Catalog.Queries.SearchBooks;
 using Library.Application.Features.Books.Common.Queries.SearchBooks;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Library.Http.Catalog.Api.Controllers.Books;
 
 [Route("books")]
 [ApiController]
-public class BooksController(
-    SearchBooksQueryHandler searchBooksQueryHandler,
-    GetBookByIdQueryHandler getBookByIdQueryHandler
-) : ControllerBase
+public class BooksController(ISender sender) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<PagedResult<BookListItemCatalogDto>>> SearchAllBooks(
@@ -23,7 +21,7 @@ public class BooksController(
         CancellationToken cancellationToken
     )
     {
-        var pagedResult = await searchBooksQueryHandler.Handle(
+        var pagedResult = await sender.Send(
             new SearchBooksQuery(
                 string.IsNullOrEmpty(page) ? null : int.Parse(page),
                 string.IsNullOrEmpty(pageSize) ? null : int.Parse(pageSize),
@@ -43,7 +41,7 @@ public class BooksController(
         CancellationToken cancellationToken
     )
     {
-        var bookResponse = await getBookByIdQueryHandler.Handle(new(bookId), cancellationToken);
+        var bookResponse = await sender.Send(new GetBookByIdQuery(bookId), cancellationToken);
 
         if (bookResponse is null)
             return NotFound();

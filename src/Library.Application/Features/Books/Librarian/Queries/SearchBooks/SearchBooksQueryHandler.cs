@@ -4,13 +4,14 @@ using Library.Application.Common.Interfaces;
 using Library.Application.Common.Models;
 using Library.Application.Features.Books.Common.Queries.SearchBooks;
 using Library.Application.Features.Books.Librarian.Dtos;
+using MediatR;
 
 namespace Library.Application.Features.Books.Librarian.Queries.SearchBooks;
 
 public class SearchBooksQueryHandler(
     SearchBooksQueryValidator validator,
     IBookRepository bookRepository
-) : IQueryHandler<SearchBooksQuery, PagedResult<BookListItemLibrarianDto>>
+) : IRequestHandler<SearchBooksQuery, PagedResult<BookListItemLibrarianDto>>
 {
     public async Task<PagedResult<BookListItemLibrarianDto>> Handle(
         SearchBooksQuery query,

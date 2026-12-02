@@ -1,7 +1,7 @@
 using Library.Application.Abstractions.Persistence;
-using Library.Application.Common.Interfaces;
 using Library.Application.Features.Books.Librarian.Dtos;
 using Library.Domain.Entities;
+using MediatR;
 
 namespace Library.Application.Features.Books.Librarian.Commands.AddBook;
 
@@ -9,7 +9,7 @@ public class AddBookCommandHandler(
     IBookRepository bookRepository,
     IUnitOfWork unitOfWork,
     AddBookCommandValidator validator
-) : ICommandHandler<AddBookCommand, BookDetailsLibrarianDto>
+) : IRequestHandler<AddBookCommand, BookDetailsLibrarianDto>
 {
     public async Task<BookDetailsLibrarianDto> Handle(AddBookCommand command, CancellationToken ct)
     {
