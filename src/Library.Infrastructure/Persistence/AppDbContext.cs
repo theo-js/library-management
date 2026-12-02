@@ -50,4 +50,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
         return base.SaveChangesAsync(cancellationToken);
     }
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        // Convert enums to string
+        configurationBuilder.Properties<Enum>().HaveConversion<string>();
+
+        base.ConfigureConventions(configurationBuilder);
+    }
 }
