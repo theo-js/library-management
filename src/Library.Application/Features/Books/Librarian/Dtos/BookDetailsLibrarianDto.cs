@@ -1,4 +1,5 @@
 using Library.Domain.Entities;
+using Library.Domain.Enums;
 
 namespace Library.Application.Features.Books.Librarian.Dtos;
 
@@ -7,7 +8,8 @@ public record class BookDetailsLibrarianDto(
     string Title,
     string Author,
     string IsbnNumber,
-    bool IsCurrentlyAvailable
+    bool IsCurrentlyAvailable,
+    BookStatus Status
 )
 {
     public static BookDetailsLibrarianDto From(Book book, bool isCurrentlyAvailable) =>
@@ -16,6 +18,7 @@ public record class BookDetailsLibrarianDto(
             Title: book.Title,
             Author: book.Author,
             IsbnNumber: book.IsbnNumber.Value,
-            isCurrentlyAvailable
+            isCurrentlyAvailable,
+            Status: book.Status
         );
 };

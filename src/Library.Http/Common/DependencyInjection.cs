@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Library.Http.Common.Filters;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,6 +13,10 @@ public static class DependencyInjection
             .AddControllers(options =>
             {
                 options.Filters.AddService<PaginationHeadersFilter>();
+            })
+            .AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
             });
 
         return services;
