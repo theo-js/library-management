@@ -48,4 +48,11 @@ public class BookCopyRepository(AppDbContext dbContext) : IBookCopyRepository
             )
             .ToListAsync(cancellationToken);
     }
+
+    public void AddToBook(BookCopy bookCopy, Guid bookId)
+    {
+        var bookEntity = bookCopy.ToPersistence();
+        bookEntity.BookId = bookId;
+        dbContext.BookCopies.Add(bookEntity);
+    }
 }

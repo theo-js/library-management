@@ -22,6 +22,10 @@ Content-Type: application/json
     "isbnNumber": "2010008995"
 }
 
+### Add new book copy
+POST {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718/copies
+
+
 ### Delete a book (soft delete)
 DELETE {{host}}/books/a4768219-ed5b-419e-b5d3-53d33cc68ff1
 

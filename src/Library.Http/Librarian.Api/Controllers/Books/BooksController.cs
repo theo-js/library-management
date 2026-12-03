@@ -1,8 +1,10 @@
 using Library.Application.Common.Models;
 using Library.Application.Features.Books.Common.Queries.SearchBooks;
 using Library.Application.Features.Books.Librarian.Commands.AddBook;
+using Library.Application.Features.Books.Librarian.Commands.BookCopies.AddBookCopy;
 using Library.Application.Features.Books.Librarian.Commands.DeleteBook;
 using Library.Application.Features.Books.Librarian.Dtos;
+using Library.Application.Features.Books.Librarian.Dtos.BookCopies;
 using Library.Application.Features.Books.Librarian.Queries.GetBookById;
 using Library.Application.Features.Books.Librarian.Queries.SearchBooks;
 using MediatR;
@@ -58,6 +60,16 @@ public class BooksController(ISender sender) : ControllerBase
     )
     {
         return sender.Send(command, ct);
+    }
+
+    [HttpPost]
+    [Route("{bookId:Guid}/copies")]
+    public async Task<ActionResult<BookCopyDetailsLibrarianDto>> AddBookCopy(
+        Guid bookId,
+        CancellationToken cancellationToken
+    )
+    {
+        return await sender.Send(new AddBookCopyCommand(bookId), cancellationToken);
     }
 
     [HttpDelete]

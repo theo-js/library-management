@@ -11,4 +11,6 @@ public interface IBookCopyRepository
         Guid bookId,
         CancellationToken cancellationToken
     );
+
+    public void AddToBook(BookCopy bookCopy, Guid bookId);
 }
