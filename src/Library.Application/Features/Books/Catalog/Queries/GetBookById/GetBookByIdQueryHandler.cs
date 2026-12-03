@@ -1,6 +1,7 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Features.Books.Catalog.Dtos;
 using Library.Domain.Entities;
+using Library.Domain.Enums;
 using Library.Domain.ValueObjects.BookCopyAvailabilityStatus;
 using MediatR;
 
@@ -14,7 +15,7 @@ public class GetBookByIdQueryHandler(
     public async Task<BookDetailsCatalogDto?> Handle(GetBookByIdQuery query, CancellationToken ct)
     {
         var book = await bookRepository.GetByIdAsync(query.BookId, ct);
-        if (book is null)
+        if (book?.Status != BookStatus.Published)
             return null;
 
         var copies = await bookCopyRepository.GetByBookIdAsync(query.BookId, ct);

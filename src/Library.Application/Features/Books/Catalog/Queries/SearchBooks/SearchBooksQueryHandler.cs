@@ -24,7 +24,7 @@ public class SearchBooksQueryHandler(
                 ? new BookSearchParameters(query.SearchTerm, query.SearchCriteria.Value)
                 : null;
 
-        var pagedResult = await bookRepository.GetAllAsync(
+        var pagedResult = await bookRepository.GetAllPublishedAsync(
             query.Page,
             query.PageSize,
             bookSearchParameters,

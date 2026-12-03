@@ -12,6 +12,12 @@ public interface IBookRepository
         BookSearchParameters? bookSearchParameters,
         CancellationToken cancellationToken
     );
+    public Task<PagedResult<Book>> GetAllPublishedAsync(
+        int page,
+        int pageSize,
+        BookSearchParameters? bookSearchParameters,
+        CancellationToken cancellationToken
+    );
     public Task<Book?> GetByIdAsync(Guid BookId, CancellationToken cancellationToken);
     public void Add(Book book);
     public Task<bool> SoftDeleteAsync(Guid bookId, CancellationToken cancellationToken);

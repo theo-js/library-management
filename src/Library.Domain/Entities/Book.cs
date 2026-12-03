@@ -1,6 +1,7 @@
+using Facet;
 using Library.Domain.Common;
+using Library.Domain.Enums;
 using Library.Domain.ValueObjects;
-using Library.Domain.ValueObjects.BookCopyAvailabilityStatus;
 
 namespace Library.Domain.Entities;
 
@@ -9,6 +10,7 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
     public string Title { get; private set; }
     public IsbnNumber IsbnNumber { get; }
     public string Author { get; private set; }
+    public BookStatus Status { get; private set; }
 
     private Book(BookProps props)
         : base(props)
@@ -16,9 +18,19 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
         Title = props.Title;
         IsbnNumber = new(props.IsbnNumber);
         Author = props.Author;
+        Status = props.Status;
     }
 
-    public static Book Create(BookCreationProps props) => new(props);
+    public static Book Create(BookCreationProps props) =>
+        new(
+            new BookProps()
+            {
+                Title = props.Title,
+                IsbnNumber = props.IsbnNumber,
+                Author = props.Author,
+                Status = BookStatus.Draft,
+            }
+        );
 
     public static Book Reconstitute(BookReconstitutionProps props) => new(props);
 }
@@ -28,11 +40,11 @@ public record class BookProps : IEntityProps
     public required string Title { get; init; }
     public required string IsbnNumber { get; init; }
     public required string Author { get; init; }
-
-    public List<BookCopy>? Copies { get; init; }
+    public required BookStatus Status { get; init; }
 }
 
-public record class BookCreationProps : BookProps, IEntityCreationProps { }
+[Facet(typeof(BookProps), exclude: "Status", GenerateBackTo = false)]
+public partial record class BookCreationProps : IEntityCreationProps { }
 
 public record class BookReconstitutionProps : BookProps, IEntityReconstitutionProps
 {
