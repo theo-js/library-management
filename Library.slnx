@@ -5,6 +5,7 @@
     <Project Path="src/Library.Infrastructure/Library.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/Library.Http/">
+    <Project Path="src/Library.Http/ApiDocumentation/ApiDocumentation.csproj" />
     <Project Path="src/Library.Http/Catalog.Api/Library.Http.Catalog.Api.csproj" />
     <Project Path="src/Library.Http/Librarian.Api/Library.Http.Librarian.Api.csproj" />
   </Folder>
