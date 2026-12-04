@@ -20,6 +20,11 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
         Status = BookStatus.Published;
     }
 
+    public void SetArchived()
+    {
+        Status = BookStatus.Archived;
+    }
+
     private Book(BookProps props)
         : base(props)
     {

@@ -1,6 +1,7 @@
 using Library.Application.Common.Models;
 using Library.Application.Features.Books.Common.Queries.SearchBooks;
 using Library.Application.Features.Books.Librarian.Commands.AddBook;
+using Library.Application.Features.Books.Librarian.Commands.ArchiveBook;
 using Library.Application.Features.Books.Librarian.Commands.BookCopies.AddBookCopy;
 using Library.Application.Features.Books.Librarian.Commands.DeleteBook;
 using Library.Application.Features.Books.Librarian.Commands.PublishBook;
@@ -81,6 +82,16 @@ public class BooksController(ISender sender) : ControllerBase
     )
     {
         return await sender.Send(new PublishBookCommand(bookId), cancellationToken);
+    }
+
+    [HttpPost]
+    [Route("{bookId:Guid}/archive")]
+    public async Task<ActionResult<BookDetailsLibrarianDto>> ArchiveBook(
+        Guid bookId,
+        CancellationToken cancellationToken
+    )
+    {
+        return await sender.Send(new ArchiveBookCommand(bookId), cancellationToken);
     }
 
     [HttpDelete]
