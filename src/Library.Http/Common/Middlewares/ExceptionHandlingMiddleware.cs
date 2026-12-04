@@ -22,13 +22,17 @@ public class ExceptionHandlingMiddleware(
         {
             logger.LogError(exception, "An exception occurred while processing the request");
 
-            var (statusCode, title) = exception switch
+            (int statusCode, string title) = exception switch
             {
                 NotFoundException => (StatusCodes.Status404NotFound, "Resource not found"),
+
+                BookAlreadyPublishedException => (StatusCodes.Status409Conflict, exception.Message),
+                BookAlreadyArchivedException => (StatusCodes.Status409Conflict, exception.Message),
                 DomainException => (
                     StatusCodes.Status422UnprocessableEntity,
                     "Business rule violation"
                 ),
+
                 ValidationException => (StatusCodes.Status400BadRequest, "Validation failed"),
                 _ => (StatusCodes.Status500InternalServerError, "Internal server error"),
             };
