@@ -26,6 +26,6 @@ public class AddBookCommandHandler(
         bookRepository.Add(book);
         await unitOfWork.SaveChangesAsync(ct);
 
-        return BookDetailsLibrarianDto.From(book, false);
+        return BookDetailsLibrarianDto.From(book, []);
     }
 }

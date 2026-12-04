@@ -1,8 +1,6 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Exceptions;
 using Library.Application.Features.Books.Librarian.Dtos;
-using Library.Domain.Entities;
-using Library.Domain.ValueObjects.BookCopyAvailabilityStatus;
 using MediatR;
 
 namespace Library.Application.Features.Books.Librarian.Commands.PublishBook;
@@ -35,13 +33,7 @@ public class PublishBookCommandHandler(
         bookRepository.Update(book);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        // Get book availability status
-        BookCopy? currentlyAvailableCopy = copies
-            .ToList()
-            .Find((copy) => copy.CurrentAvailabilityStatus is BookCopyAvailabilityStatusAvailable);
-        bool isBookCurrentlyAvailable = currentlyAvailableCopy is not null;
-
         // Return DTO
-        return BookDetailsLibrarianDto.From(book, isBookCurrentlyAvailable);
+        return BookDetailsLibrarianDto.From(book, copies);
     }
 }

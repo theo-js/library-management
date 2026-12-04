@@ -1,7 +1,5 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Features.Books.Librarian.Dtos;
-using Library.Domain.Entities;
-using Library.Domain.ValueObjects.BookCopyAvailabilityStatus;
 using MediatR;
 
 namespace Library.Application.Features.Books.Librarian.Queries.GetBookById;
@@ -18,11 +16,6 @@ public class GetBookByIdQueryHandler(
             return null;
 
         var copies = await bookCopyRepository.GetByBookIdAsync(query.BookId, ct);
-        BookCopy? currentlyAvailableCopy = copies
-            .ToList()
-            .Find((copy) => copy.CurrentAvailabilityStatus is BookCopyAvailabilityStatusAvailable);
-        bool isBookCurrentlyAvailable = currentlyAvailableCopy is not null;
-
-        return BookDetailsLibrarianDto.From(book, isBookCurrentlyAvailable);
+        return BookDetailsLibrarianDto.From(book, copies);
     }
 }

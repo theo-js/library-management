@@ -1,3 +1,4 @@
+using Library.Application.Features.Books.Librarian.Dtos.BookCopies;
 using Library.Domain.Entities;
 using Library.Domain.Enums;
 
@@ -8,17 +9,17 @@ public record class BookDetailsLibrarianDto(
     string Title,
     string Author,
     string IsbnNumber,
-    bool IsCurrentlyAvailable,
+    IReadOnlyCollection<BookCopyDetailsLibrarianDto> Copies,
     BookStatus Status
 )
 {
-    public static BookDetailsLibrarianDto From(Book book, bool isCurrentlyAvailable) =>
+    public static BookDetailsLibrarianDto From(Book book, IReadOnlyCollection<BookCopy> copies) =>
         new(
             Id: book.Id,
             Title: book.Title,
             Author: book.Author,
             IsbnNumber: book.IsbnNumber.Value,
-            isCurrentlyAvailable,
+            Copies: [.. copies.Select(BookCopyDetailsLibrarianDto.From)],
             Status: book.Status
         );
 };
