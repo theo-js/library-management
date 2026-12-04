@@ -25,6 +25,7 @@ builder
     });
 
 var app = builder.Build();
+app.UseHttpsRedirection();
 
 app.UseCommonConfiguration();
 
@@ -36,7 +37,5 @@ if (app.Environment.IsDevelopment())
 
 app.MapControllers();
 app.UseCors();
-
-app.UseHttpsRedirection();
 
 app.Run();
