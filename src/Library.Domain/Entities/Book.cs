@@ -1,6 +1,7 @@
 using Facet;
 using Library.Domain.Common;
 using Library.Domain.Enums;
+using Library.Domain.Exceptions;
 using Library.Domain.ValueObjects;
 
 namespace Library.Domain.Entities;
@@ -11,6 +12,13 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
     public IsbnNumber IsbnNumber { get; }
     public string Author { get; private set; }
     public BookStatus Status { get; private set; }
+
+    public void SetPublished(int copiesCount)
+    {
+        if (copiesCount <= 0)
+            throw new DomainException("A book must have at least one copy before publishing.");
+        Status = BookStatus.Published;
+    }
 
     private Book(BookProps props)
         : base(props)

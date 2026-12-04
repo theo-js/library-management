@@ -1,5 +1,7 @@
 using System.Text.Json.Serialization;
 using Library.Http.Common.Filters;
+using Library.Http.Common.Middlewares;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.Http.Common;
@@ -20,5 +22,10 @@ public static class DependencyInjection
             });
 
         return services;
+    }
+
+    public static void UseCommonConfiguration(this WebApplication app)
+    {
+        app.UseMiddleware<ExceptionHandlingMiddleware>();
     }
 }

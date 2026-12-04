@@ -3,6 +3,7 @@ using Library.Application.Features.Books.Common.Queries.SearchBooks;
 using Library.Application.Features.Books.Librarian.Commands.AddBook;
 using Library.Application.Features.Books.Librarian.Commands.BookCopies.AddBookCopy;
 using Library.Application.Features.Books.Librarian.Commands.DeleteBook;
+using Library.Application.Features.Books.Librarian.Commands.PublishBook;
 using Library.Application.Features.Books.Librarian.Dtos;
 using Library.Application.Features.Books.Librarian.Dtos.BookCopies;
 using Library.Application.Features.Books.Librarian.Queries.GetBookById;
@@ -70,6 +71,16 @@ public class BooksController(ISender sender) : ControllerBase
     )
     {
         return await sender.Send(new AddBookCopyCommand(bookId), cancellationToken);
+    }
+
+    [HttpPost]
+    [Route("{bookId:Guid}/publish")]
+    public async Task<ActionResult<BookDetailsLibrarianDto>> PublishBook(
+        Guid bookId,
+        CancellationToken cancellationToken
+    )
+    {
+        return await sender.Send(new PublishBookCommand(bookId), cancellationToken);
     }
 
     [HttpDelete]

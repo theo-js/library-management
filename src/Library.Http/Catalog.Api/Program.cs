@@ -6,10 +6,10 @@ using Library.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 
 builder
-    .Services.AddOpenApi()
+    .Services.AddCommonApiServices()
+    .AddOpenApi()
     .AddCatalogApplication()
     .AddInfrastructure(builder.Configuration)
-    .AddCommonApiServices()
     .AddCors(options =>
     {
         if (builder.Environment.IsDevelopment())
@@ -25,6 +25,8 @@ builder
     });
 
 var app = builder.Build();
+
+app.UseCommonConfiguration();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

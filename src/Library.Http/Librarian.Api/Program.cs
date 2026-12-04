@@ -6,10 +6,10 @@ using Library.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 
 builder
-    .Services.AddOpenApi()
+    .Services.AddCommonApiServices()
+    .AddOpenApi()
     .AddLibrarianApplication()
     .AddInfrastructure(builder.Configuration)
-    .AddCommonApiServices()
     .AddCors(options =>
     {
         if (builder.Environment.IsDevelopment())
@@ -25,6 +25,8 @@ builder
     });
 
 var app = builder.Build();
+
+app.UseCommonConfiguration();
 
 if (app.Environment.IsDevelopment())
 {

@@ -26,4 +26,15 @@ public static class BookMapper
             IsbnNumber = book.IsbnNumber.Value,
             Status = book.Status,
         };
+
+    public static void UpdateFromDomain(this BookEntity bookEntity, Book book)
+    {
+        if (bookEntity.Id != book.Id)
+            throw new InvalidOperationException("Domain entity does not match persistence entity");
+
+        bookEntity.Title = book.Title;
+        bookEntity.Author = book.Author;
+        bookEntity.IsbnNumber = book.IsbnNumber.Value;
+        bookEntity.Status = book.Status;
+    }
 }

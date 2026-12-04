@@ -89,9 +89,20 @@ public class BookRepository(AppDbContext dbContext) : IBookRepository
         );
     }
 
-    public async void Add(Book book)
+    public void Add(Book book)
     {
         dbContext.Books.Add(book.ToPersistence());
+    }
+
+    public void Update(Book book)
+    {
+        var bookEntity = dbContext.Books.Local.FirstOrDefault(trackedBook =>
+            trackedBook.Id == book.Id
+        );
+        if (bookEntity == null)
+            throw new InvalidOperationException("Entity not tracked");
+
+        bookEntity.UpdateFromDomain(book);
     }
 
     public async Task<bool> SoftDeleteAsync(Guid bookId, CancellationToken ct)
