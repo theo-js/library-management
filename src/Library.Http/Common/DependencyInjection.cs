@@ -1,16 +1,33 @@
 using System.Text.Json.Serialization;
 using Library.Http.Common.Filters;
 using Library.Http.Common.Middlewares;
+using Library.Http.Common.Objects.Headers;
+using Library.Infrastructure;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 namespace Library.Http.Common;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddCommonApiServices(this IServiceCollection services)
+    public static void AddCommonApiServices(this WebApplicationBuilder builder)
     {
-        services
+        builder
+            .Services.AddInfrastructure(builder.Configuration)
+            .AddCors(options =>
+            {
+                if (builder.Environment.IsDevelopment())
+                {
+                    options.AddDefaultPolicy(policy =>
+                    {
+                        policy.AllowAnyOrigin();
+                        policy.AllowAnyHeader();
+                        policy.AllowAnyMethod();
+                        policy.WithExposedHeaders(PaginationHeaders.All);
+                    });
+                }
+            })
             .AddScoped<PaginationHeadersFilter>()
             .AddControllers(options =>
             {
@@ -21,11 +38,23 @@ public static class DependencyInjection
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
             });
 
-        return services;
+        if (builder.Environment.IsDevelopment())
+        {
+            builder.Services.AddOpenApi();
+        }
     }
 
-    public static void UseCommonConfiguration(this WebApplication app)
+    public static void UseCommonApiConfiguration(this WebApplication app)
     {
+        app.UseHttpsRedirection();
         app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+        if (app.Environment.IsDevelopment())
+        {
+            app.MapOpenApi();
+        }
+
+        app.MapControllers();
+        app.UseCors();
     }
 }

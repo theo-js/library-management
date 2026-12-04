@@ -1,40 +1,12 @@
 using Library.Application;
 using Library.Http.Common;
-using Library.Http.Common.Objects.Headers;
-using Library.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder
-    .Services.AddCommonApiServices()
-    .AddOpenApi()
-    .AddLibrarianApplication()
-    .AddInfrastructure(builder.Configuration)
-    .AddCors(options =>
-    {
-        if (builder.Environment.IsDevelopment())
-        {
-            options.AddDefaultPolicy(policy =>
-            {
-                policy.AllowAnyOrigin();
-                policy.AllowAnyHeader();
-                policy.AllowAnyMethod();
-                policy.WithExposedHeaders(PaginationHeaders.All);
-            });
-        }
-    });
+builder.AddCommonApiServices();
+builder.Services.AddLibrarianApplication();
 
 var app = builder.Build();
-app.UseHttpsRedirection();
-
-app.UseCommonConfiguration();
-
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.MapControllers();
-app.UseCors();
+app.UseCommonApiConfiguration();
 
 app.Run();
