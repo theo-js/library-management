@@ -1,6 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using Library.Application.Exceptions;
-using Library.Application.Features.Books.Librarian.Exceptions;
 using Library.Domain.Exceptions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -26,21 +25,27 @@ public class ExceptionHandlingMiddleware(
             (int statusCode, string title) = exception switch
             {
                 // Domain
-                BookAlreadyPublishedException => (StatusCodes.Status409Conflict, exception.Message),
-                BookAlreadyArchivedException => (StatusCodes.Status409Conflict, exception.Message),
+                BookAlreadyPublishedException => (
+                    StatusCodes.Status409Conflict,
+                    "Book already published"
+                ),
+                BookAlreadyArchivedException => (
+                    StatusCodes.Status409Conflict,
+                    "Book already archived"
+                ),
                 DomainException => (
                     StatusCodes.Status422UnprocessableEntity,
                     "Business rule violation"
                 ),
 
                 // Application
-                IsbnNumberAlreadyExistsException => (
+                UniqueConstraintViolationException => (
                     StatusCodes.Status409Conflict,
-                    exception.Message
+                    "Resource conflict"
                 ),
+                NotFoundException => (StatusCodes.Status404NotFound, "Resource not found"),
 
                 // Default
-                NotFoundException => (StatusCodes.Status404NotFound, "Resource not found"),
                 ValidationException => (StatusCodes.Status400BadRequest, "Validation failed"),
                 _ => (StatusCodes.Status500InternalServerError, "Internal server error"),
             };
