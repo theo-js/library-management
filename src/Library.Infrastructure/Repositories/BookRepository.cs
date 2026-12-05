@@ -3,6 +3,7 @@ using Library.Application.Common.Models;
 using Library.Application.Features.Books.Common.Queries.SearchBooks;
 using Library.Domain.Entities;
 using Library.Domain.Enums;
+using Library.Domain.ValueObjects;
 using Library.Infrastructure.Extensions;
 using Library.Infrastructure.Persistence;
 using Library.Infrastructure.Persistence.Mappers;
@@ -87,6 +88,16 @@ public class BookRepository(AppDbContext dbContext) : IBookRepository
             onlyPublished: true,
             cancellationToken
         );
+    }
+
+    public async Task<bool> ExistsIsbnNumber(
+        IsbnNumber isbnNumber,
+        CancellationToken cancellationToken
+    )
+    {
+        return await dbContext
+            .Books.Where(book => book.IsbnNumber == isbnNumber.Value && book.DeletedAt == null)
+            .AnyAsync(cancellationToken);
     }
 
     public void Add(Book book)

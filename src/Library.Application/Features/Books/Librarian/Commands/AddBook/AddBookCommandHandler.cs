@@ -1,5 +1,6 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Features.Books.Librarian.Dtos;
+using Library.Application.Features.Books.Librarian.Exceptions;
 using Library.Domain.Entities;
 using MediatR;
 
@@ -23,6 +24,9 @@ public class AddBookCommandHandler(
                 IsbnNumber = command.IsbnNumber,
             }
         );
+        if (await bookRepository.ExistsIsbnNumber(book.IsbnNumber, ct))
+            throw new IsbnNumberAlreadyExistsException();
+
         bookRepository.Add(book);
         await unitOfWork.SaveChangesAsync(ct);
 
