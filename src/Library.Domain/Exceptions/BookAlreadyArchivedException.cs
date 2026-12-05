@@ -1,3 +1,3 @@
 namespace Library.Domain.Exceptions;
 
-public class BookAlreadyArchivedException(string message) : DomainException(message) { }
+public class BookAlreadyArchivedException() : DomainException("This book is already archived.") { }

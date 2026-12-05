@@ -16,7 +16,7 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
     public void SetPublished(int copiesCount)
     {
         if (Status == BookStatus.Published)
-            throw new BookAlreadyPublishedException("This book is already published.");
+            throw new BookAlreadyPublishedException();
         if (copiesCount <= 0)
             throw new DomainException("A book must have at least one copy before publishing.");
         Status = BookStatus.Published;
@@ -25,7 +25,7 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
     public void SetArchived()
     {
         if (Status == BookStatus.Archived)
-            throw new BookAlreadyArchivedException("This book is already archived.");
+            throw new BookAlreadyArchivedException();
         Status = BookStatus.Archived;
     }
 

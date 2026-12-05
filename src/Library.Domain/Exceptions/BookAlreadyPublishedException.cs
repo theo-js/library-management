@@ -1,3 +1,4 @@
 namespace Library.Domain.Exceptions;
 
-public class BookAlreadyPublishedException(string message) : DomainException(message) { }
+public class BookAlreadyPublishedException()
+    : DomainException("This book is already published.") { }
