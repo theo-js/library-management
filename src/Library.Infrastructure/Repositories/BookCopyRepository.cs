@@ -12,8 +12,7 @@ public class BookCopyRepository(AppDbContext dbContext) : IBookCopyRepository
     public async Task<BookCopy?> GetByIdAsync(Guid bookCopyId, CancellationToken cancellationToken)
     {
         var bookCopyEntity = await dbContext
-            .BookCopies.AsNoTracking()
-            .Where((copy) => copy.Id == bookCopyId)
+            .BookCopies.Where((copy) => copy.Id == bookCopyId)
             .Include(
                 // W/ active (not returned) borrowing
                 (copy) => copy.BorrowingsHistory.Where((borrowing) => borrowing.ReturnedAt == null)
@@ -54,5 +53,16 @@ public class BookCopyRepository(AppDbContext dbContext) : IBookCopyRepository
         var bookEntity = bookCopy.ToPersistence();
         bookEntity.BookId = bookId;
         dbContext.BookCopies.Add(bookEntity);
+    }
+
+    public void Update(BookCopy bookCopy)
+    {
+        var bookEntity = dbContext.BookCopies.Local.FirstOrDefault(trackedBookCopy =>
+            trackedBookCopy.Id == bookCopy.Id
+        );
+        if (bookEntity == null)
+            throw new InvalidOperationException("BookCopy not tracked");
+
+        bookEntity.UpdateFromDomain(bookCopy);
     }
 }

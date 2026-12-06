@@ -20,4 +20,9 @@ public static class BookCopyMapper
 
     public static BookCopyEntity ToPersistence(this BookCopy bookCopy) =>
         new() { Id = bookCopy.Id, Condition = bookCopy.Condition };
+
+    public static void UpdateFromDomain(this BookCopyEntity bookCopyEntity, BookCopy bookCopy)
+    {
+        bookCopyEntity.Condition = bookCopy.Condition;
+    }
 }

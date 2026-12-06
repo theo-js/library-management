@@ -13,4 +13,5 @@ public interface IBookCopyRepository
     );
 
     public void AddToBook(BookCopy bookCopy, Guid bookId);
+    public void Update(BookCopy bookCopy);
 }

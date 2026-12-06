@@ -1,4 +1,3 @@
-using Facet;
 using Library.Domain.Common;
 using Library.Domain.Enums;
 using Library.Domain.ValueObjects.BookCopyAvailabilityStatus;
@@ -34,18 +33,9 @@ public class BookCopy
         new(new() { ActiveBorrowing = null, Condition = props.Condition });
 
     public static BookCopy Reconstitute(BookCopyReconstitutionProps props) => new(props);
-}
 
-public record class BookCopyProps : IEntityProps
-{
-    public required BookBorrowing? ActiveBorrowing { get; set; }
-    public required BookCopyCondition? Condition { get; set; }
-}
-
-[Facet(typeof(BookCopyProps), exclude: "ActiveBorrowing")]
-public partial class BookCopyCreationProps : IEntityCreationProps { }
-
-public record class BookCopyReconstitutionProps : BookCopyProps, IEntityReconstitutionProps
-{
-    public required Guid Id { get; init; }
+    public void Update(BookCopyUpdateProps props)
+    {
+        Condition = props.Condition;
+    }
 }
