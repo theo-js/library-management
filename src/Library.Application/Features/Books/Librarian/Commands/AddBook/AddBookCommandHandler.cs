@@ -22,6 +22,7 @@ public class AddBookCommandHandler(
                 Author = command.Author,
                 Title = command.Title,
                 IsbnNumber = command.IsbnNumber,
+                YearOfRelease = command.YearOfRelease,
             }
         );
         if (await bookRepository.ExistsIsbnNumber(book.IsbnNumber, ct))

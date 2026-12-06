@@ -3,5 +3,9 @@ using MediatR;
 
 namespace Library.Application.Features.Books.Librarian.Commands.AddBook;
 
-public sealed record class AddBookCommand(string Title, string Author, string IsbnNumber)
-    : IRequest<BookDetailsLibrarianDto>;
+public sealed record class AddBookCommand(
+    string Title,
+    string Author,
+    string IsbnNumber,
+    int? YearOfRelease
+) : IRequest<BookDetailsLibrarianDto>;
