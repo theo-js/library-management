@@ -13,10 +13,10 @@ public record class BookCopyProps : IEntityProps
 [Facet(typeof(BookCopyProps), exclude: "ActiveBorrowing")]
 public partial class BookCopyCreationProps : IEntityCreationProps { }
 
-[Facet(typeof(BookCopyProps), exclude: "ActiveBorrowing")]
-public partial class BookCopyUpdateProps : IEntityCreationProps { }
-
 public record class BookCopyReconstitutionProps : BookCopyProps, IEntityReconstitutionProps
 {
     public required Guid Id { get; init; }
 }
+
+[Facet(typeof(BookCopyProps), exclude: "ActiveBorrowing")]
+public partial class BookCopyUpdateProps { }
