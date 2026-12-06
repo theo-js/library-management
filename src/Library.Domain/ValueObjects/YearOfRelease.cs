@@ -12,7 +12,7 @@ public record class YearOfRelease
             throw new InvalidDataException(
                 $"The year of release cannot be lower than {MIN_YEAR_OF_RELEASE}."
             );
-        if (value < MAX_YEAR_OF_RELEASE)
+        if (value > MAX_YEAR_OF_RELEASE)
             throw new InvalidDataException(
                 $"The year of release cannot be higher than {MAX_YEAR_OF_RELEASE}."
             );
