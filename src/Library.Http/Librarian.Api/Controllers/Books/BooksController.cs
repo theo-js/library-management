@@ -103,12 +103,7 @@ public class BooksController(ISender sender) : ControllerBase
     [Route("{bookId:Guid}")]
     public async Task<ActionResult> DeleteBook(Guid bookId, CancellationToken cancellationToken)
     {
-        bool hasDeletedSuccessfully = await sender.Send(
-            new DeleteBookCommand(bookId),
-            cancellationToken
-        );
-        if (!hasDeletedSuccessfully)
-            return NotFound();
+        await sender.Send(new DeleteBookCommand(bookId), cancellationToken);
         return NoContent();
     }
 }
