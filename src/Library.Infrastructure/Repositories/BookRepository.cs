@@ -111,7 +111,7 @@ public class BookRepository(AppDbContext dbContext) : IBookRepository
             trackedBook.Id == book.Id
         );
         if (bookEntity == null)
-            throw new InvalidOperationException("Entity not tracked");
+            throw new InvalidOperationException("Book not tracked");
 
         bookEntity.UpdateFromDomain(book);
     }
