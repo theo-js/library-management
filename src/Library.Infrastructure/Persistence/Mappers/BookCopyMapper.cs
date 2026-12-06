@@ -10,9 +10,14 @@ public static class BookCopyMapper
         BookBorrowingEntity? activeBorrowing
     ) =>
         BookCopy.Reconstitute(
-            new() { Id = bookCopyEntity.Id, ActiveBorrowing = activeBorrowing?.ToDomain() ?? null }
+            new()
+            {
+                Id = bookCopyEntity.Id,
+                Condition = bookCopyEntity.Condition,
+                ActiveBorrowing = activeBorrowing?.ToDomain() ?? null,
+            }
         );
 
     public static BookCopyEntity ToPersistence(this BookCopy bookCopy) =>
-        new() { Id = bookCopy.Id };
+        new() { Id = bookCopy.Id, Condition = bookCopy.Condition };
 }
