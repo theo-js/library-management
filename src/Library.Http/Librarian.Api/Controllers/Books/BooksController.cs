@@ -9,6 +9,7 @@ using Library.Application.Features.Books.Librarian.Dtos;
 using Library.Application.Features.Books.Librarian.Dtos.BookCopies;
 using Library.Application.Features.Books.Librarian.Queries.GetBookById;
 using Library.Application.Features.Books.Librarian.Queries.SearchBooks;
+using Library.Http.Librarian.Api.Dtos.Requests;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -68,10 +69,14 @@ public class BooksController(ISender sender) : ControllerBase
     [Route("{bookId:Guid}/copies")]
     public async Task<ActionResult<BookCopyDetailsLibrarianDto>> AddBookCopy(
         Guid bookId,
+        [FromBody] AddBookCopyRequest addBookCopyRequest,
         CancellationToken cancellationToken
     )
     {
-        return await sender.Send(new AddBookCopyCommand(bookId), cancellationToken);
+        return await sender.Send(
+            new AddBookCopyCommand(bookId, addBookCopyRequest.Condition),
+            cancellationToken
+        );
     }
 
     [HttpPost]

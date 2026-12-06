@@ -15,7 +15,7 @@ public class AddBookCopyCommandHandler(
         CancellationToken ct
     )
     {
-        BookCopy bookCopy = BookCopy.Create(new());
+        BookCopy bookCopy = BookCopy.Create(new() { Condition = addBookCopyCommand.Condition });
         bookCopyRepository.AddToBook(bookCopy, addBookCopyCommand.BookId);
         await unitOfWork.SaveChangesAsync(ct);
 
