@@ -8,7 +8,8 @@ public record class BookListItemLibrarianDto(
     string Title,
     string Author,
     string IsbnNumber,
-    BookStatus Status
+    BookStatus Status,
+    int? YearOfRelease
 )
 {
     public static BookListItemLibrarianDto From(Book book) =>
@@ -17,6 +18,7 @@ public record class BookListItemLibrarianDto(
             Title: book.Title,
             Author: book.Author,
             IsbnNumber: book.IsbnNumber.Value,
-            book.Status
+            book.Status,
+            YearOfRelease: book.YearOfRelease?.Value ?? null
         );
 };

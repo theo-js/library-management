@@ -11,6 +11,7 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
     public string Title { get; private set; }
     public IsbnNumber IsbnNumber { get; }
     public string Author { get; private set; }
+    public YearOfRelease? YearOfRelease { get; private set; }
     public BookStatus Status { get; private set; }
 
     public void SetPublished(int copiesCount)
@@ -35,6 +36,7 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
         Title = props.Title;
         IsbnNumber = new(props.IsbnNumber);
         Author = props.Author;
+        YearOfRelease = props.YearOfRelease is int year ? new YearOfRelease(year!) : null;
         Status = props.Status;
     }
 
@@ -45,6 +47,7 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
                 Title = props.Title,
                 IsbnNumber = props.IsbnNumber,
                 Author = props.Author,
+                YearOfRelease = props.YearOfRelease,
                 Status = BookStatus.Draft,
             }
         );
@@ -57,6 +60,7 @@ public record class BookProps : IEntityProps
     public required string Title { get; init; }
     public required string IsbnNumber { get; init; }
     public required string Author { get; init; }
+    public required int? YearOfRelease { get; init; }
     public required BookStatus Status { get; init; }
 }
 

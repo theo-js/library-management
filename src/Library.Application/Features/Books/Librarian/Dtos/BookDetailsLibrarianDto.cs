@@ -10,6 +10,7 @@ public record class BookDetailsLibrarianDto(
     string Author,
     string IsbnNumber,
     IReadOnlyCollection<BookCopyDetailsLibrarianDto> Copies,
+    int? YearOfRelease,
     BookStatus Status
 )
 {
@@ -20,6 +21,7 @@ public record class BookDetailsLibrarianDto(
             Author: book.Author,
             IsbnNumber: book.IsbnNumber.Value,
             Copies: [.. copies.Select(BookCopyDetailsLibrarianDto.From)],
+            YearOfRelease: book.YearOfRelease?.Value ?? null,
             Status: book.Status
         );
 };

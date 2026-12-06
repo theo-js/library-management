@@ -11,7 +11,6 @@ X-Page-Size: 10
 GET {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718
 Accept: application/json
 
-
 ### Add new book
 POST {{host}}/books
 Content-Type: application/json
@@ -31,7 +30,5 @@ POST {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718/publish
 ### Archive book
 POST {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718/archive
 
-
 ### Delete a book (soft delete)
 DELETE {{host}}/books/a4768219-ed5b-419e-b5d3-53d33cc68ff1
-

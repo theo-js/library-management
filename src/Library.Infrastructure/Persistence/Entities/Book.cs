@@ -11,6 +11,7 @@ public class BookEntity : SoftDeletableEntity
     public string Title { get; set; } = string.Empty;
     public string IsbnNumber { get; set; } = string.Empty;
     public string Author { get; set; } = string.Empty;
+    public int? YearOfRelease { get; set; }
     public BookStatus Status { get; set; }
 
     public ICollection<BookCopyEntity> Copies { get; set; } = [];
