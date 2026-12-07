@@ -17,10 +17,7 @@ namespace Library.Http.Librarian.Api.Controllers.Books
             CancellationToken cancellationToken
         )
         {
-            await sender.Send(
-                new UpdateBookCopyCommand(bookCopyId, updateBookCopyRequest.Condition),
-                cancellationToken
-            );
+            await sender.Send(updateBookCopyRequest.ToCommand(bookCopyId), cancellationToken);
             return NoContent();
         }
     }

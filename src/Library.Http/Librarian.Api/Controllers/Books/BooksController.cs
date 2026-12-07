@@ -86,10 +86,7 @@ public class BooksController(ISender sender) : ControllerBase
         CancellationToken cancellationToken
     )
     {
-        return await sender.Send(
-            new AddBookCopyCommand(bookId, addBookCopyRequest.Condition),
-            cancellationToken
-        );
+        return await sender.Send(addBookCopyRequest.ToCommand(bookId), cancellationToken);
     }
 
     [HttpPost]
