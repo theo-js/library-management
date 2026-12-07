@@ -5,6 +5,7 @@ using Library.Application.Features.Books.Librarian.Commands.ArchiveBook;
 using Library.Application.Features.Books.Librarian.Commands.BookCopies.AddBookCopy;
 using Library.Application.Features.Books.Librarian.Commands.DeleteBook;
 using Library.Application.Features.Books.Librarian.Commands.PublishBook;
+using Library.Application.Features.Books.Librarian.Commands.UpdateBook;
 using Library.Application.Features.Books.Librarian.Dtos;
 using Library.Application.Features.Books.Librarian.Dtos.BookCopies;
 using Library.Application.Features.Books.Librarian.Queries.GetBookById;
@@ -54,6 +55,18 @@ public class BooksController(ISender sender) : ControllerBase
             return NotFound();
 
         return Ok(bookResponse);
+    }
+
+    [HttpPut]
+    [Route("{bookId:Guid}")]
+    public async Task<ActionResult> UpdateBook(
+        Guid bookId,
+        [FromBody] UpdateBookRequest updateBookRequest,
+        CancellationToken cancellationToken
+    )
+    {
+        await sender.Send(updateBookRequest.ToCommand(bookId), cancellationToken);
+        return NoContent();
     }
 
     [HttpPost]

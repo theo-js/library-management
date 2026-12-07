@@ -1,4 +1,4 @@
-using Facet;
+using System.ComponentModel;
 using Library.Domain.Common;
 using Library.Domain.Enums;
 using Library.Domain.Exceptions;
@@ -9,7 +9,7 @@ namespace Library.Domain.Entities;
 public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReconstitutionProps>
 {
     public string Title { get; private set; }
-    public IsbnNumber IsbnNumber { get; }
+    public IsbnNumber IsbnNumber { get; private set; }
     public string Author { get; private set; }
     public YearOfRelease? YearOfRelease { get; private set; }
     public BookStatus Status { get; private set; }
@@ -53,21 +53,12 @@ public class Book : Entity, IEntity<Book, BookProps, BookCreationProps, BookReco
         );
 
     public static Book Reconstitute(BookReconstitutionProps props) => new(props);
-}
 
-public record class BookProps : IEntityProps
-{
-    public required string Title { get; init; }
-    public required string IsbnNumber { get; init; }
-    public required string Author { get; init; }
-    public required int? YearOfRelease { get; init; }
-    public required BookStatus Status { get; init; }
-}
-
-[Facet(typeof(BookProps), exclude: "Status", GenerateBackTo = false)]
-public partial record class BookCreationProps : IEntityCreationProps { }
-
-public record class BookReconstitutionProps : BookProps, IEntityReconstitutionProps
-{
-    public Guid Id { get; init; }
+    public void Update(BookUpdateProps props)
+    {
+        Author = props.Author;
+        Title = props.Title;
+        IsbnNumber = new(props.IsbnNumber);
+        YearOfRelease = props.YearOfRelease is int year ? new(year) : null;
+    }
 }
