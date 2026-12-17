@@ -21,26 +21,16 @@ public static class DependencyInjection
 
     public static IServiceCollection AddCatalogApplication(this IServiceCollection services)
     {
-        return services
-            .AddCommonApplication()
-            .AddScoped<Features.Books.Catalog.Queries.SearchBooks.SearchBooksQueryHandler>()
-            .AddScoped<Features.Books.Catalog.Queries.GetBookById.GetBookByIdQueryHandler>();
+        return services.AddCommonApplication();
     }
 
     public static IServiceCollection AddLibrarianApplication(this IServiceCollection services)
     {
-        return services
-            .AddCommonApplication()
-            .AddScoped<Features.Books.Librarian.Queries.SearchBooks.SearchBooksQueryHandler>()
-            .AddScoped<Features.Books.Librarian.Queries.GetBookById.GetBookByIdQueryHandler>()
-            .AddScoped<Features.Books.Librarian.Commands.AddBook.AddBookCommandHandler>()
-            .AddScoped<Features.Books.Librarian.Commands.DeleteBook.DeleteBookCommandHandler>();
+        return services.AddCommonApplication();
     }
 
     public static IServiceCollection AddIdentityApplication(this IServiceCollection services)
     {
-        return services
-            .AddCommonApplication()
-            .AddScoped<Features.Accounts.Commands.Register.RegisterCommandHandler>();
+        return services.AddCommonApplication();
     }
 }
