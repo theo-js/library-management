@@ -1,4 +1,3 @@
-using FluentValidation;
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Common.Models;
 using Library.Application.Features.Books.Catalog.Dtos;
@@ -7,18 +6,14 @@ using MediatR;
 
 namespace Library.Application.Features.Books.Catalog.Queries.SearchBooks;
 
-public class SearchBooksQueryHandler(
-    SearchBooksQueryValidator validator,
-    IBookRepository bookRepository
-) : IRequestHandler<SearchBooksQuery, PagedResult<BookListItemCatalogDto>>
+public class SearchBooksQueryHandler(IBookRepository bookRepository)
+    : IRequestHandler<SearchBooksQuery, PagedResult<BookListItemCatalogDto>>
 {
     public async Task<PagedResult<BookListItemCatalogDto>> Handle(
         SearchBooksQuery query,
         CancellationToken ct
     )
     {
-        await validator.ValidateAndThrowAsync(query, cancellationToken: ct);
-
         var bookSearchParameters =
             !string.IsNullOrEmpty(query.SearchTerm) && query.SearchCriteria is not null
                 ? new BookSearchParameters(query.SearchTerm, query.SearchCriteria.Value)

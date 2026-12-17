@@ -1,4 +1,3 @@
-using FluentValidation;
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Exceptions;
 using Library.Application.Features.Books.Librarian.Dtos;
@@ -7,16 +6,11 @@ using MediatR;
 
 namespace Library.Application.Features.Books.Librarian.Commands.AddBook;
 
-public class AddBookCommandHandler(
-    IBookRepository bookRepository,
-    IUnitOfWork unitOfWork,
-    AddBookCommandValidator validator
-) : IRequestHandler<AddBookCommand, BookDetailsLibrarianDto>
+public class AddBookCommandHandler(IBookRepository bookRepository, IUnitOfWork unitOfWork)
+    : IRequestHandler<AddBookCommand, BookDetailsLibrarianDto>
 {
     public async Task<BookDetailsLibrarianDto> Handle(AddBookCommand command, CancellationToken ct)
     {
-        await validator.ValidateAndThrowAsync(command, cancellationToken: ct);
-
         Book book = Book.Create(
             new()
             {
