@@ -31,4 +31,11 @@ public static class DependencyInjection
             .AddScoped<Features.Books.Librarian.Commands.AddBook.AddBookCommandHandler>()
             .AddScoped<Features.Books.Librarian.Commands.DeleteBook.DeleteBookCommandHandler>();
     }
+
+    public static IServiceCollection AddIdentityApplication(this IServiceCollection services)
+    {
+        return services
+            .AddCommonApplication()
+            .AddScoped<Features.Accounts.Commands.Register.RegisterCommandHandler>();
+    }
 }

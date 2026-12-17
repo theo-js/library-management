@@ -7,6 +7,6 @@ builder.AddCommonApiServices();
 builder.Services.AddCatalogApplication();
 
 var app = builder.Build();
-app.UseCommonApiConfiguration();
+await app.UseCommonApiConfigurationAsync();
 
 app.Run();

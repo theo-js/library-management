@@ -2,11 +2,11 @@ using Library.Infrastructure.Persistence.Entities;
 
 namespace Library.Infrastructure.Persistence.Common;
 
-public abstract class SoftDeletableEntity : AuditableEntity
+public abstract class SoftDeletableEntity : AuditableEntity, ISoftDeletableEntity
 {
-    public DateTime? DeletedAt { get; private set; }
-    public Guid? DeletedByUserId { get; private set; }
-    public UserEntity? DeletedBy { get; private set; }
+    public DateTime? DeletedAt { get; set; }
+    public Guid? DeletedByUserId { get; set; }
+    public UserEntity? DeletedBy { get; set; }
 
     public void SoftDelete(Guid currentUserId)
     {

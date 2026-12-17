@@ -9,7 +9,7 @@ public static class SoftDeletableEntityConfiguration
     public static EntityTypeBuilder<TEntity> ConfigureSoftDeletable<TEntity>(
         this EntityTypeBuilder<TEntity> builder
     )
-        where TEntity : SoftDeletableEntity
+        where TEntity : class, ISoftDeletableEntity
     {
         builder.ConfigureAuditable();
 

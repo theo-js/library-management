@@ -1,12 +1,14 @@
 using Library.Infrastructure.Persistence.Common;
 using Library.Infrastructure.Persistence.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Library.Infrastructure.Persistence;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options)
+    : IdentityDbContext<UserEntity, IdentityRole<Guid>, Guid>(options)
 {
-    public DbSet<UserEntity> Users => Set<UserEntity>();
     public DbSet<BookEntity> Books => Set<BookEntity>();
     public DbSet<BookCopyEntity> BookCopies => Set<BookCopyEntity>();
     public DbSet<BookBorrowingEntity> BookBorrowings => Set<BookBorrowingEntity>();
@@ -22,7 +24,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         // TODO implement auth & current user service
         var currentUserId = Guid.Parse("4fc189ff-e6a2-4d7e-917b-4991b8797ed6"); // _currentUserService.UserId;
 
-        foreach (var entry in ChangeTracker.Entries<AuditableEntity>())
+        foreach (var entry in ChangeTracker.Entries<IAuditableEntity>())
         {
             switch (entry.State)
             {

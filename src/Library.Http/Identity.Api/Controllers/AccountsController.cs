@@ -1,0 +1,18 @@
+using Library.Application.Features.Accounts.Commands.Register;
+using Library.Http.Identity.Api.Dtos.Responses;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Library.Http.Identity.Api.Controllers;
+
+[Route("accounts")]
+[ApiController]
+public class AccountsController(ISender sender) : ControllerBase
+{
+    [HttpPost]
+    [Route("register")]
+    public async Task<ActionResult<RegisterAccountResponse>> RegisterAccount(
+        [FromBody] RegisterCommand registerCommand,
+        CancellationToken cancellationToken
+    ) => new RegisterAccountResponse(await sender.Send(registerCommand, cancellationToken));
+}

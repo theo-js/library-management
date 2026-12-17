@@ -2,15 +2,15 @@ using Library.Infrastructure.Persistence.Entities;
 
 namespace Library.Infrastructure.Persistence.Common;
 
-public abstract class AuditableEntity
+public abstract class AuditableEntity : IAuditableEntity
 {
-    public DateTime CreatedAt { get; private set; }
-    public Guid? CreatedByUserId { get; private set; }
-    public UserEntity? CreatedBy { get; private set; }
+    public DateTime CreatedAt { get; set; }
+    public Guid? CreatedByUserId { get; set; }
+    public UserEntity? CreatedBy { get; set; }
 
-    public DateTime? UpdatedAt { get; private set; }
-    public Guid? UpdatedByUserId { get; private set; }
-    public UserEntity? UpdatedBy { get; private set; }
+    public DateTime? UpdatedAt { get; set; }
+    public Guid? UpdatedByUserId { get; set; }
+    public UserEntity? UpdatedBy { get; set; }
 
     public void SetCreated(Guid currentUserId)
     {

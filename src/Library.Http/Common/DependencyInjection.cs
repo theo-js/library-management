@@ -1,17 +1,25 @@
+using System.Text;
 using System.Text.Json.Serialization;
 using Library.Http.Common.Filters;
 using Library.Http.Common.Middlewares;
 using Library.Http.Common.Objects.Headers;
 using Library.Infrastructure;
+using Library.Infrastructure.Persistence.Identity;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Library.Http.Common;
 
 public static class DependencyInjection
 {
-    public static void AddCommonApiServices(this WebApplicationBuilder builder)
+    public static void AddCommonApiServices(
+        this WebApplicationBuilder builder,
+        Action<Microsoft.AspNetCore.Authorization.AuthorizationOptions>? configureAuthorization =
+            null
+    )
     {
         builder
             .Services.AddInfrastructure(builder.Configuration)
@@ -42,9 +50,31 @@ public static class DependencyInjection
         {
             builder.Services.AddOpenApi();
         }
+
+        builder
+            .Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidIssuer = builder.Configuration["Jwt:Issuer"],
+
+                    ValidateAudience = true,
+                    ValidAudience = builder.Configuration["Jwt:Audience"],
+
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Secret"]!)
+                    ),
+                };
+            });
+        builder.Services.AddAuthorization(options => configureAuthorization?.Invoke(options));
     }
 
-    public static void UseCommonApiConfiguration(this WebApplication app)
+    public static async Task UseCommonApiConfigurationAsync(this WebApplication app)
     {
         app.UseHttpsRedirection();
         app.UseMiddleware<ExceptionHandlingMiddleware>();
@@ -56,5 +86,9 @@ public static class DependencyInjection
 
         app.MapControllers();
         app.UseCors();
+
+        app.UseAuthentication();
+        app.UseAuthorization();
+        await app.Services.SeedUserRolesAsync();
     }
 }

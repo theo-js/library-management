@@ -1,0 +1,12 @@
+@host = http://localhost:9001
+
+### Create account
+POST {{host}}/accounts/register
+Content-Type: application/json
+
+{
+    "firstName": "Théo",
+    "lastName": "Bayenet",
+    "email": "contact@theobayenet.com",
+    "password": "foob4r&Az"
+}

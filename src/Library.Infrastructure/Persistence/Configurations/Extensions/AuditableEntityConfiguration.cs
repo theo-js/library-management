@@ -9,7 +9,7 @@ public static class AuditableEntityConfiguration
     public static EntityTypeBuilder<TEntity> ConfigureAuditable<TEntity>(
         this EntityTypeBuilder<TEntity> builder
     )
-        where TEntity : AuditableEntity
+        where TEntity : class, IAuditableEntity
     {
         builder
             .HasOne(ae => ae.CreatedBy)

@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Library.Application\Library.Application.csproj" />
+    <ProjectReference Include="..\Common\Library.Http.Common.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>14c13780-7616-4d63-829a-c6e1df434952</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

@@ -8,7 +8,7 @@ X-Page: 1
 X-Page-Size: 10
 
 ### Get book by id
-GET {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718
+GET {{host}}/books/9f44e089-fe45-4980-a364-8c375da0b352
 Accept: application/json
 
 ### Add new book
@@ -16,19 +16,26 @@ POST {{host}}/books
 Content-Type: application/json
 
 {
-    "title": "Les Misérables",
-    "author": "Victor Hugo",
-    "isbnNumber": "2010008995"
+    "title": "Tintin au Congo",
+    "author": "Hergé",
+    "isbnNumber": "0-4223-6985-3",
+    "yearOfRelease": 1950
+
 }
 
 ### Add new book copy
-POST {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718/copies
+POST {{host}}/books/9f44e089-fe45-4980-a364-8c375da0b352/copies
+Content-Type: application/json
+
+{
+    "condition": "Good"
+}
 
 ### Publish book
-POST {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718/publish
+POST {{host}}/books/9f44e089-fe45-4980-a364-8c375da0b352/publish
 
 ### Archive book
-POST {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718/archive
+POST {{host}}/books/9f44e089-fe45-4980-a364-8c375da0b352/archive
 
 ### Delete a book (soft delete)
 DELETE {{host}}/books/a4768219-ed5b-419e-b5d3-53d33cc68ff1
