@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using Library.Application.Exceptions;
 using Library.Domain.Exceptions;
 using Microsoft.AspNetCore.Http;
@@ -46,7 +45,11 @@ public class ExceptionHandlingMiddleware(
                 NotFoundException => (StatusCodes.Status404NotFound, "Resource not found"),
 
                 // Default
-                ValidationException => (StatusCodes.Status400BadRequest, "Validation failed"),
+                System.ComponentModel.DataAnnotations.ValidationException
+                or FluentValidation.ValidationException => (
+                    StatusCodes.Status400BadRequest,
+                    "Validation failed"
+                ),
                 _ => (StatusCodes.Status500InternalServerError, "Internal server error"),
             };
 
@@ -61,6 +64,17 @@ public class ExceptionHandlingMiddleware(
                         : exception.Message,
                 Instance = context.Request.Path,
             };
+
+            // Attach validation errors
+            if (exception is FluentValidation.ValidationException validationException)
+            {
+                problemDetails.Extensions["errors"] = validationException
+                    .Errors.GroupBy(e => e.PropertyName)
+                    .ToDictionary(
+                        group => group.Key,
+                        group => group.Select(e => e.ErrorMessage).ToArray()
+                    );
+            }
 
             await context.Response.WriteAsJsonAsync(
                 problemDetails,
