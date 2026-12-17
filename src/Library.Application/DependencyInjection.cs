@@ -1,4 +1,5 @@
 using FluentValidation;
+using Library.Application.Behaviors;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.Application;
@@ -10,8 +11,11 @@ public static class DependencyInjection
         return services
             .AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly)
             .AddMediatR(cfg =>
-                cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly)
-            );
+            {
+                cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly);
+
+                cfg.AddOpenBehavior(typeof(TrimStringsBehavior<,>));
+            });
     }
 
     public static IServiceCollection AddCatalogApplication(this IServiceCollection services)
