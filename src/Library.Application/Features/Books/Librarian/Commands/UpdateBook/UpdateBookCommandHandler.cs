@@ -1,4 +1,5 @@
 using System;
+using FluentValidation;
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Exceptions;
 using MediatR;
@@ -13,7 +14,7 @@ public class UpdateBookCommandHandler(
 {
     public async Task Handle(UpdateBookCommand command, CancellationToken ct)
     {
-        await validator.ValidateAsync(command, ct);
+        await validator.ValidateAndThrowAsync(command, cancellationToken: ct);
 
         var book = await bookRepository.GetByIdAsync(command.BookId, ct);
         if (book is null)

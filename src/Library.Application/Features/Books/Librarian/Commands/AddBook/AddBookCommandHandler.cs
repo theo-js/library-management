@@ -1,3 +1,4 @@
+using FluentValidation;
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Exceptions;
 using Library.Application.Features.Books.Librarian.Dtos;
@@ -14,7 +15,7 @@ public class AddBookCommandHandler(
 {
     public async Task<BookDetailsLibrarianDto> Handle(AddBookCommand command, CancellationToken ct)
     {
-        await validator.ValidateAsync(command, ct);
+        await validator.ValidateAndThrowAsync(command, cancellationToken: ct);
 
         Book book = Book.Create(
             new()
