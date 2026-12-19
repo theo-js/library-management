@@ -95,8 +95,12 @@ public sealed class JwtTokenService(
         CancellationToken cancellationToken
     )
     {
+        var now = timeProvider.GetUtcNow().UtcDateTime;
         var accessToken = GenerateAccessToken(user);
+
         var refreshToken = GenerateRefreshToken();
+        await PersistRefreshTokenAsync(user.Id, refreshToken, createdAt: now, cancellationToken);
+
         return new AuthTokens(accessToken.Token, refreshToken, accessToken.ExpiresAt);
     }
 
@@ -132,20 +136,32 @@ public sealed class JwtTokenService(
         var authenticatedUser = new AuthenticatedUser(user.Id, user.Email!, [.. roles]);
 
         var (accessToken, accessTokenExpiresAt) = GenerateAccessToken(authenticatedUser);
-        var newRefreshToken = GenerateRefreshToken();
 
         // Revoke old refresh token.
         storedToken.RevokedAt = now;
 
-        // Generate & persist a new refresh token
+        // Generate & persist a new refresh tokenµ
+        var newRefreshToken = GenerateRefreshToken();
+        await PersistRefreshTokenAsync(user.Id, newRefreshToken, createdAt: now, cancellationToken);
+
+        return new AuthTokens(accessToken, newRefreshToken, accessTokenExpiresAt);
+    }
+
+    private async Task PersistRefreshTokenAsync(
+        Guid userId,
+        string refreshToken,
+        DateTime createdAt,
+        CancellationToken cancellationToken
+    )
+    {
         dbContext.RefreshTokens.Add(
             new RefreshTokenEntity
             {
                 Id = Guid.NewGuid(),
-                UserId = user.Id,
-                TokenHash = HashRefreshToken(newRefreshToken),
-                CreatedAt = now,
-                ExpiresAt = now.AddDays(_options.RefreshTokenExpirationDays),
+                UserId = userId,
+                TokenHash = HashRefreshToken(refreshToken),
+                CreatedAt = createdAt,
+                ExpiresAt = createdAt.AddDays(_options.RefreshTokenExpirationDays),
             }
         );
 
@@ -157,7 +173,5 @@ public sealed class JwtTokenService(
         {
             throw new ForbiddenException("Invalid refresh token.");
         }
-
-        return new AuthTokens(accessToken, newRefreshToken, accessTokenExpiresAt);
     }
 }
