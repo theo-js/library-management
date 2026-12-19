@@ -2,7 +2,7 @@ using MediatR;
 
 namespace Library.Application.Features.Accounts.Commands.Register;
 
-public record class RegisterCommand(
+public record class RegisterAccountCommand(
     string FirstName,
     string LastName,
     string Email,

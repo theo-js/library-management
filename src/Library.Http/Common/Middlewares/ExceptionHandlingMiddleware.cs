@@ -42,7 +42,15 @@ public class ExceptionHandlingMiddleware(
                     StatusCodes.Status409Conflict,
                     "Resource conflict"
                 ),
+                EmailConfirmationException => (
+                    StatusCodes.Status400BadRequest,
+                    "Email confirmation failed"
+                ),
                 NotFoundException => (StatusCodes.Status404NotFound, "Resource not found"),
+                ForbiddenException => (
+                    StatusCodes.Status403Forbidden,
+                    "You do not have the permission to access this resource"
+                ),
 
                 // Default
                 System.ComponentModel.DataAnnotations.ValidationException

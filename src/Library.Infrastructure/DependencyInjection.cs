@@ -1,6 +1,6 @@
 using Library.Application.Abstractions.Persistence;
+using Library.Infrastructure.Identity;
 using Library.Infrastructure.Persistence;
-using Library.Infrastructure.Persistence.Identity;
 using Library.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -15,7 +15,7 @@ public static class DependencyInjection
         IConfiguration configuration
     )
     {
-        services.AddIdentityServices();
+        services.AddIdentityServices(configuration);
 
         services.AddDbContext<AppDbContext>(
             (options) =>

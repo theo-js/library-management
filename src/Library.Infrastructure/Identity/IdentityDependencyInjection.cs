@@ -1,17 +1,24 @@
 using Library.Application.Abstractions.Identity;
 using Library.Application.Common.Validation;
+using Library.Infrastructure.Identity.Authentication;
+using Library.Infrastructure.Identity.BackgroundServices;
+using Library.Infrastructure.Persistence;
 using Library.Infrastructure.Persistence.Entities;
-using Library.Infrastructure.Persistence.Identity.Services;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Library.Infrastructure.Persistence.Identity;
+namespace Library.Infrastructure.Identity;
 
 public static class IdentityDependencyInjection
 {
-    public static IServiceCollection AddIdentityServices(this IServiceCollection services)
+    public static IServiceCollection AddIdentityServices(
+        this IServiceCollection services,
+        IConfiguration configuration
+    )
     {
         services
+            .RegisterJwtOptions(configuration)
             .AddIdentityCore<UserEntity>(options =>
             {
                 options.Password.RequiredLength = 8;
@@ -22,11 +29,15 @@ public static class IdentityDependencyInjection
                 options.User.RequireUniqueEmail = true;
                 options.User.AllowedUserNameCharacters = IdentityCharacterRules.AllowedCharacters;
             })
+            .AddSignInManager()
             .AddRoles<IdentityRole<Guid>>()
             .AddEntityFrameworkStores<AppDbContext>()
             .AddDefaultTokenProviders();
 
-        services.AddScoped<IIdentityService, IdentityService>();
+        services.AddHostedService<RefreshTokenCleanupService>();
+        services.AddScoped<IUserAuthenticator, UserAuthenticator>();
+        services.AddScoped<ITokenService, JwtTokenService>();
+        services.AddScoped<IUserAccountService, UserAccountService>();
 
         return services;
     }

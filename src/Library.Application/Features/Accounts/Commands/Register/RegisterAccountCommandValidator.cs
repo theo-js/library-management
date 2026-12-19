@@ -3,9 +3,9 @@ using Library.Application.Common.Validation;
 
 namespace Library.Application.Features.Accounts.Commands.Register;
 
-public class RegisterCommandValidator : AbstractValidator<RegisterCommand>
+public class RegisterAccountCommandValidator : AbstractValidator<RegisterAccountCommand>
 {
-    public RegisterCommandValidator()
+    public RegisterAccountCommandValidator()
     {
         RuleFor(x => x.FirstName)
             .NotEmpty()

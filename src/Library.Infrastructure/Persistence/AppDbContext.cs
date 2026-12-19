@@ -1,5 +1,6 @@
 using Library.Infrastructure.Persistence.Common;
 using Library.Infrastructure.Persistence.Entities;
+using Library.Infrastructure.Persistence.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<BookEntity> Books => Set<BookEntity>();
     public DbSet<BookCopyEntity> BookCopies => Set<BookCopyEntity>();
     public DbSet<BookBorrowingEntity> BookBorrowings => Set<BookBorrowingEntity>();
+
+    public DbSet<RefreshTokenEntity> RefreshTokens => Set<RefreshTokenEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
