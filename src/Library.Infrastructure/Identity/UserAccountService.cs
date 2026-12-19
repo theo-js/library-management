@@ -13,6 +13,8 @@ public sealed class UserAccountService(UserManager<UserEntity> userManager) : IU
         {
             Id = Guid.NewGuid(),
             UserName = userName,
+            FirstName = request.FirstName,
+            LastName = request.LastName,
             Email = request.Email,
             EmailConfirmed = false,
         };
