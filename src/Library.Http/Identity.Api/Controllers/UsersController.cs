@@ -1,0 +1,37 @@
+using Library.Application.Common.Models;
+using Library.Application.Features.Users.Admin.Dtos;
+using Library.Application.Features.Users.Admin.Queries.SearchUsers;
+using Library.Http.Common.Authorization;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Library.Http.Identity.Api.Controllers;
+
+[Route("users")]
+[ApiController]
+public class UsersController(ISender sender) : ControllerBase
+{
+    [HttpGet]
+    [Authorize(Policy = ApiAuthorizationPolicies.AdminOnly)]
+    public async Task<ActionResult<PagedResult<UserListItemResponse>>> GetPagedUsers(
+        [FromHeader(Name = "X-Page")] string? page,
+        [FromHeader(Name = "X-Page-Size")] string? pageSize,
+        [FromQuery(Name = "s")] string? searchTerm,
+        [FromQuery(Name = "c")] UserSearchCriteria? searchCriteria,
+        CancellationToken cancellationToken
+    )
+    {
+        var pagedResult = await sender.Send(
+            new SearchUsersQuery(
+                string.IsNullOrEmpty(page) ? null : int.Parse(page),
+                string.IsNullOrEmpty(pageSize) ? null : int.Parse(pageSize),
+                searchTerm,
+                searchCriteria
+            ),
+            cancellationToken
+        );
+
+        return Ok(pagedResult);
+    }
+}

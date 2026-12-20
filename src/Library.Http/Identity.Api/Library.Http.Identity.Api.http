@@ -5,9 +5,9 @@ POST {{host}}/accounts/register
 Content-Type: application/json
 
 {
-  "firstName": "Marcel",
-  "lastName": "Durif",
-  "email": "contact+test6@theobayenet.com",
+  "firstName": "Donald",
+  "lastName": "Duck",
+  "email": "contact+admin@theobayenet.com",
   "password": "AAaa11$$"
 }
 
@@ -16,6 +16,12 @@ POST {{host}}/accounts/signin
 Content-Type: application/json
 
 {
-    "email": "contact+test5@theobayenet.com",
+    "email": "contact+admin@theobayenet.com",
     "password": "AAaa11$$"
 }
+
+### Get paged users (admin only feature)
+GET {{host}}/users?s=donald&c=fullname
+X-Page: 1
+X-Page-Size: 3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiZjExMDVmNGMtYzI2Ni00ZGJkLTlhZDktYWYyMzViMTM0MmM1IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzc0NDY1MiwiZXhwIjoxNzk3NzQ1NTUyLCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.IPzmk9C1eAGlqcj1adHY5N39tv-Zc1jUNOEowuM7Pt4
