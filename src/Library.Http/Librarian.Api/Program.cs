@@ -6,7 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.AddCommonApiServices(configureAuthorization: options =>
 {
-    options.FallbackPolicy = options.GetPolicy(ApiAuthorizationPolicies.LibrarianOrAdmin.Name);
+    options.FallbackPolicy = options.GetPolicy(ApiAuthorizationPolicies.LibrarianOrAdmin);
     options.DefaultPolicy = options.FallbackPolicy!;
 });
 builder.Services.AddLibrarianApplication();

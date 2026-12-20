@@ -5,35 +5,29 @@ namespace Library.Http.Common.Authorization;
 
 public static class ApiAuthorizationPolicies
 {
-    public static readonly RoleBasedApiAuthorizationPolicy LibrarianOrAdmin = new(
-        Name: "LibrarianOrAdmin",
-        HasRoleIn: [UserRole.Librarian, UserRole.Administrator]
-    );
-    public static readonly RoleBasedApiAuthorizationPolicy AdminOnly = new(
-        Name: "AdminOnly",
-        HasRoleIn: [UserRole.Administrator]
-    );
+    public const string LibrarianOrAdmin = "LibrarianOrAdmin";
+    public const string AdminOnly = "AdminOnly";
 
-    private static IReadOnlyCollection<RoleBasedApiAuthorizationPolicy> All =>
-        [LibrarianOrAdmin, AdminOnly];
+    private static readonly IReadOnlyCollection<RoleBasedApiAuthorizationPolicy> All =
+    [
+        new(Name: LibrarianOrAdmin, HasRoleIn: [UserRole.Librarian, UserRole.Administrator]),
+        new(Name: AdminOnly, HasRoleIn: [UserRole.Administrator]),
+    ];
 
-    /// Register policies
     public static void AddRoleBasedPolicies(this AuthorizationOptions authorizationOptions)
     {
-        foreach (RoleBasedApiAuthorizationPolicy policy in All)
+        foreach (var policy in All)
         {
-            var roles = policy.HasRoleIn.Select(role =>
-                Infrastructure.Persistence.Identity.UserRole.ToPersistence(role)
+            var roles = policy.HasRoleIn.Select(
+                Infrastructure.Persistence.Identity.UserRole.ToPersistence
             );
-            authorizationOptions.AddPolicy(
-                policy.Name,
-                authorizationPolicy => authorizationPolicy.RequireRole(roles)
-            );
+
+            authorizationOptions.AddPolicy(policy.Name, builder => builder.RequireRole(roles));
         }
     }
 }
 
-public sealed record class RoleBasedApiAuthorizationPolicy(
+public sealed record RoleBasedApiAuthorizationPolicy(
     string Name,
     IReadOnlyCollection<UserRole> HasRoleIn
-) { }
+);
