@@ -1,5 +1,4 @@
 using Library.Application.Abstractions.Identity;
-using Library.Infrastructure.Persistence.Entities;
 using Library.Infrastructure.Persistence.Identity;
 using Microsoft.AspNetCore.Identity;
 

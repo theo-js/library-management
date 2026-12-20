@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using Library.Infrastructure.Persistence.Common;
+using Library.Infrastructure.Persistence.Identity;
 
 namespace Library.Infrastructure.Persistence.Entities;
 

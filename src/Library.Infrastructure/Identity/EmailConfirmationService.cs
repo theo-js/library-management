@@ -1,6 +1,6 @@
 using Library.Application.Abstractions.Identity;
 using Library.Application.Exceptions;
-using Library.Infrastructure.Persistence.Entities;
+using Library.Infrastructure.Persistence.Identity;
 using Microsoft.AspNetCore.Identity;
 
 namespace Library.Infrastructure.Identity;

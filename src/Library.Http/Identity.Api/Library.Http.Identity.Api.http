@@ -5,9 +5,9 @@ POST {{host}}/accounts/register
 Content-Type: application/json
 
 {
-  "firstName": "Sylvain",
+  "firstName": "Marcel",
   "lastName": "Durif",
-  "email": "contact+test5@theobayenet.com",
+  "email": "contact+test6@theobayenet.com",
   "password": "AAaa11$$"
 }
 

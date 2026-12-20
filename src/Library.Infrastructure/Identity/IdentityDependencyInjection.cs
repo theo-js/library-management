@@ -3,7 +3,7 @@ using Library.Application.Common.Validation;
 using Library.Infrastructure.Identity.Authentication;
 using Library.Infrastructure.Identity.BackgroundServices;
 using Library.Infrastructure.Persistence;
-using Library.Infrastructure.Persistence.Entities;
+using Library.Infrastructure.Persistence.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

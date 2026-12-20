@@ -1,4 +1,4 @@
-using Library.Infrastructure.Persistence.Entities;
+using Library.Infrastructure.Persistence.Identity;
 
 namespace Library.Infrastructure.Persistence.Common;
 

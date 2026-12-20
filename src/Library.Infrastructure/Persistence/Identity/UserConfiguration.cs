@@ -1,9 +1,8 @@
 using Library.Infrastructure.Persistence.Configurations.Extensions;
-using Library.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Library.Infrastructure.Persistence.Configurations;
+namespace Library.Infrastructure.Persistence.Identity;
 
 public class UserConfiguration : IEntityTypeConfiguration<UserEntity>
 {

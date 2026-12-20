@@ -1,8 +1,9 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using Library.Infrastructure.Persistence.Common;
+using Library.Infrastructure.Persistence.Entities;
 using Microsoft.AspNetCore.Identity;
 
-namespace Library.Infrastructure.Persistence.Entities;
+namespace Library.Infrastructure.Persistence.Identity;
 
 [Table("Users")]
 public class UserEntity() : IdentityUser<Guid>, ISoftDeletableEntity // We need to use an interface since C# does not support multiple inheritance
