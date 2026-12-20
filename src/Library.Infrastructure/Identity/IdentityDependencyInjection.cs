@@ -35,9 +35,12 @@ public static class IdentityDependencyInjection
             .AddDefaultTokenProviders();
 
         services.AddHostedService<RefreshTokenCleanupService>();
-        services.AddScoped<IUserAuthenticator, UserAuthenticator>();
-        services.AddScoped<ITokenService, JwtTokenService>();
-        services.AddScoped<IUserAccountService, UserAccountService>();
+
+        services
+            .AddScoped<IUserAuthenticator, UserAuthenticator>()
+            .AddScoped<ITokenService, JwtTokenService>()
+            .AddScoped<IUserAccountService, UserAccountService>()
+            .AddScoped<ICurrentUser, CurrentUser>();
 
         return services;
     }

@@ -8,7 +8,7 @@ public interface ISoftDeletableEntity : IAuditableEntity
     public Guid? DeletedByUserId { get; set; }
     public UserEntity? DeletedBy { get; set; }
 
-    public void SoftDelete(Guid currentUserId);
+    public void SoftDelete(Guid? currentUserId);
 
     public void Restore();
 }

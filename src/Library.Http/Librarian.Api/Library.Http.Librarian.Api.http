@@ -6,7 +6,7 @@ GET {{host}}/books
 Accept: application/json
 X-Page: 1
 X-Page-Size: 10
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4N2ZlODhmZi1kY2UxLTRlYjMtYjA5OS01Y2E1NWMzOGNiYzgiLCJlbWFpbCI6ImNvbnRhY3QrdGVzdDVAdGhlb2JheWVuZXQuY29tIiwianRpIjoiZTZhMTUyNGQtNzExNy00ZGEzLTkyZGMtNmNmMzRiZGI2NzNlIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIlZpc2l0b3IiLCJMaWJyYXJpYW4iXSwibmJmIjoxNzk3NzMyNDYxLCJleHAiOjE3OTc3MzMzNjEsImlzcyI6IkxpYnJhcnkuSWRlbnRpdHkiLCJhdWQiOiJMaWJyYXJ5LkFwaXMifQ.ha5gNPDyjItzbMs8xOppKWtIn1UlGJGCr0hHofVSkc4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4N2ZlODhmZi1kY2UxLTRlYjMtYjA5OS01Y2E1NWMzOGNiYzgiLCJlbWFpbCI6ImNvbnRhY3QrdGVzdDVAdGhlb2JheWVuZXQuY29tIiwianRpIjoiZDUxYjkwMDQtY2VjMS00ZTc4LTlmYWItZThlYmUzMzdmYTFhIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIlZpc2l0b3IiLCJMaWJyYXJpYW4iXSwibmJmIjoxNzk3NzM2MjM3LCJleHAiOjE3OTc3MzcxMzcsImlzcyI6IkxpYnJhcnkuSWRlbnRpdHkiLCJhdWQiOiJMaWJyYXJ5LkFwaXMifQ.Mbi9B6lcim6ZzZ7bw6iAgUcL3JXrQHVUmtAQJI2A6Rw
 
 ### Get book by id
 GET {{host}}/books/9f44e089-fe45-4980-a364-8c375da0b352
@@ -15,21 +15,30 @@ Accept: application/json
 ### Add new book
 POST {{host}}/books
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4N2ZlODhmZi1kY2UxLTRlYjMtYjA5OS01Y2E1NWMzOGNiYzgiLCJlbWFpbCI6ImNvbnRhY3QrdGVzdDVAdGhlb2JheWVuZXQuY29tIiwianRpIjoiZDUxYjkwMDQtY2VjMS00ZTc4LTlmYWItZThlYmUzMzdmYTFhIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIlZpc2l0b3IiLCJMaWJyYXJpYW4iXSwibmJmIjoxNzk3NzM2MjM3LCJleHAiOjE3OTc3MzcxMzcsImlzcyI6IkxpYnJhcnkuSWRlbnRpdHkiLCJhdWQiOiJMaWJyYXJ5LkFwaXMifQ.Mbi9B6lcim6ZzZ7bw6iAgUcL3JXrQHVUmtAQJI2A6Rw
 
 {
-    "title": "Tintin au Congo",
-    "author": "Hergé",
-    "isbnNumber": "0-4223-6985-3",
-    "yearOfRelease": 1950
-
+    "title": "Johan & Pirlouit II",
+    "author": "Peyo",
+    "isbnNumber": "4820127292",
+    "yearOfRelease": 1970
 }
 
 ### Add new book copy
 POST {{host}}/books/9f44e089-fe45-4980-a364-8c375da0b352/copies
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4N2ZlODhmZi1kY2UxLTRlYjMtYjA5OS01Y2E1NWMzOGNiYzgiLCJlbWFpbCI6ImNvbnRhY3QrdGVzdDVAdGhlb2JheWVuZXQuY29tIiwianRpIjoiZDUxYjkwMDQtY2VjMS00ZTc4LTlmYWItZThlYmUzMzdmYTFhIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIlZpc2l0b3IiLCJMaWJyYXJpYW4iXSwibmJmIjoxNzk3NzM2MjM3LCJleHAiOjE3OTc3MzcxMzcsImlzcyI6IkxpYnJhcnkuSWRlbnRpdHkiLCJhdWQiOiJMaWJyYXJ5LkFwaXMifQ.Mbi9B6lcim6ZzZ7bw6iAgUcL3JXrQHVUmtAQJI2A6Rw
 
 {
     "condition": "Good"
+}
+
+### Edit existing book copy
+PUT {{host}}/book-copies/6ac3d1b4-0578-4479-b20e-237f92e8ba74
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4N2ZlODhmZi1kY2UxLTRlYjMtYjA5OS01Y2E1NWMzOGNiYzgiLCJlbWFpbCI6ImNvbnRhY3QrdGVzdDVAdGhlb2JheWVuZXQuY29tIiwianRpIjoiZDUxYjkwMDQtY2VjMS00ZTc4LTlmYWItZThlYmUzMzdmYTFhIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIlZpc2l0b3IiLCJMaWJyYXJpYW4iXSwibmJmIjoxNzk3NzM2MjM3LCJleHAiOjE3OTc3MzcxMzcsImlzcyI6IkxpYnJhcnkuSWRlbnRpdHkiLCJhdWQiOiJMaWJyYXJ5LkFwaXMifQ.Mbi9B6lcim6ZzZ7bw6iAgUcL3JXrQHVUmtAQJI2A6Rw
+
+{
 }
 
 ### Publish book
@@ -39,4 +48,5 @@ POST {{host}}/books/9f44e089-fe45-4980-a364-8c375da0b352/publish
 POST {{host}}/books/9f44e089-fe45-4980-a364-8c375da0b352/archive
 
 ### Delete a book (soft delete)
-DELETE {{host}}/books/a4768219-ed5b-419e-b5d3-53d33cc68ff1
+DELETE {{host}}/books/4b1d2cfa-f451-4b62-ac19-28d4e2b60b16
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4N2ZlODhmZi1kY2UxLTRlYjMtYjA5OS01Y2E1NWMzOGNiYzgiLCJlbWFpbCI6ImNvbnRhY3QrdGVzdDVAdGhlb2JheWVuZXQuY29tIiwianRpIjoiZDUxYjkwMDQtY2VjMS00ZTc4LTlmYWItZThlYmUzMzdmYTFhIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIlZpc2l0b3IiLCJMaWJyYXJpYW4iXSwibmJmIjoxNzk3NzM2MjM3LCJleHAiOjE3OTc3MzcxMzcsImlzcyI6IkxpYnJhcnkuSWRlbnRpdHkiLCJhdWQiOiJMaWJyYXJ5LkFwaXMifQ.Mbi9B6lcim6ZzZ7bw6iAgUcL3JXrQHVUmtAQJI2A6Rw

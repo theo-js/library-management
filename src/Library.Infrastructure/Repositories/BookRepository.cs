@@ -1,3 +1,4 @@
+using Library.Application.Abstractions.Identity;
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Common.Models;
 using Library.Application.Features.Books.Common.Queries.SearchBooks;
@@ -11,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Library.Infrastructure.Repositories;
 
-public class BookRepository(AppDbContext dbContext) : IBookRepository
+public class BookRepository(AppDbContext dbContext, ICurrentUser currentUser) : IBookRepository
 {
     public async Task<Book?> GetByIdAsync(Guid bookId, CancellationToken cancellationToken)
     {
@@ -122,8 +123,7 @@ public class BookRepository(AppDbContext dbContext) : IBookRepository
         if (bookEntity is null)
             return false;
 
-        // TODO implement auth & current user service
-        bookEntity.SoftDelete(Guid.Parse("4fc189ff-e6a2-4d7e-917b-4991b8797ed6"));
+        bookEntity.SoftDelete(currentUser?.UserId ?? null);
         return true;
     }
 }

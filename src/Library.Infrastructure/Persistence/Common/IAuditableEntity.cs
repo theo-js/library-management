@@ -12,7 +12,7 @@ public interface IAuditableEntity
     public Guid? UpdatedByUserId { get; set; }
     public UserEntity? UpdatedBy { get; set; }
 
-    public void SetCreated(Guid currentUserId);
+    public void SetCreated(Guid? currentUserId);
 
-    public void SetUpdated(Guid currentUserId);
+    public void SetUpdated(Guid? currentUserId);
 }

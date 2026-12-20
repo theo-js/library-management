@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Identity;
 namespace Library.Infrastructure.Persistence.Entities;
 
 [Table("Users")]
-public class UserEntity : IdentityUser<Guid>, ISoftDeletableEntity // We need to use an interface since C# does not support multiple inheritance
+public class UserEntity() : IdentityUser<Guid>, ISoftDeletableEntity // We need to use an interface since C# does not support multiple inheritance
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
@@ -20,13 +20,13 @@ public class UserEntity : IdentityUser<Guid>, ISoftDeletableEntity // We need to
     public Guid? UpdatedByUserId { get; set; }
     public UserEntity? UpdatedBy { get; set; }
 
-    public void SetCreated(Guid currentUserId)
+    public void SetCreated(Guid? currentUserId)
     {
         CreatedByUserId = currentUserId;
         CreatedAt = DateTime.UtcNow;
     }
 
-    public void SetUpdated(Guid currentUserId)
+    public void SetUpdated(Guid? currentUserId)
     {
         UpdatedByUserId = currentUserId;
         UpdatedAt = DateTime.UtcNow;
@@ -36,7 +36,7 @@ public class UserEntity : IdentityUser<Guid>, ISoftDeletableEntity // We need to
     public Guid? DeletedByUserId { get; set; }
     public UserEntity? DeletedBy { get; set; }
 
-    public void SoftDelete(Guid currentUserId)
+    public void SoftDelete(Guid? currentUserId)
     {
         DeletedAt = DateTime.UtcNow;
         DeletedByUserId = currentUserId;
