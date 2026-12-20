@@ -67,7 +67,7 @@ public static class DependencyInjection
                     ValidateIssuerSigningKey = true,
 
                     IssuerSigningKey = new SymmetricSecurityKey(
-                        Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Secret"]!)
+                        Convert.FromBase64String(builder.Configuration["Jwt:Secret"]!)
                     ),
                 };
             });
@@ -77,18 +77,19 @@ public static class DependencyInjection
     public static async Task UseCommonApiConfigurationAsync(this WebApplication app)
     {
         app.UseHttpsRedirection();
+
         app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-        if (app.Environment.IsDevelopment())
-        {
-            app.MapOpenApi();
-        }
-
-        app.MapControllers();
         app.UseCors();
 
         app.UseAuthentication();
         app.UseAuthorization();
+
+        if (app.Environment.IsDevelopment())
+            app.MapOpenApi();
+
+        app.MapControllers();
+
         await app.Services.SeedUserRolesAsync();
     }
 }
