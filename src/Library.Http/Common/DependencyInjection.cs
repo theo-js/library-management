@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json.Serialization;
+using Library.Http.Common.Authorization;
 using Library.Http.Common.Filters;
 using Library.Http.Common.Middlewares;
 using Library.Http.Common.Objects.Headers;
@@ -71,7 +72,11 @@ public static class DependencyInjection
                     ),
                 };
             });
-        builder.Services.AddAuthorization(options => configureAuthorization?.Invoke(options));
+        builder.Services.AddAuthorization(options =>
+        {
+            options.AddRoleBasedPolicies();
+            configureAuthorization?.Invoke(options);
+        });
     }
 
     public static async Task UseCommonApiConfigurationAsync(this WebApplication app)

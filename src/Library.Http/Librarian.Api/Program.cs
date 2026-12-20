@@ -1,11 +1,14 @@
 using Library.Application;
 using Library.Http.Common;
-using Library.Http.Librarian.Api.Authorization;
-using Microsoft.AspNetCore.Authorization;
+using Library.Http.Common.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.AddCommonApiServices(configureAuthorization: options => options.AddRoleBasedPolicies());
+builder.AddCommonApiServices(configureAuthorization: options =>
+{
+    options.FallbackPolicy = options.GetPolicy(ApiAuthorizationPolicies.LibrarianOrAdmin.Name);
+    options.DefaultPolicy = options.FallbackPolicy!;
+});
 builder.Services.AddLibrarianApplication();
 
 var app = builder.Build();
