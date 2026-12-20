@@ -5,8 +5,17 @@ POST {{host}}/accounts/register
 Content-Type: application/json
 
 {
-    "firstName": "Théo",
-    "lastName": "Bayenet",
-    "email": "contact@theobayenet.com",
-    "password": "foob4r&Az"
+  "firstName": "Sylvain",
+  "lastName": "Durif",
+  "email": "contact+test5@theobayenet.com",
+  "password": "AAaa11$$"
+}
+
+### Sign in
+POST {{host}}/accounts/signin
+Content-Type: application/json
+
+{
+    "email": "contact+test5@theobayenet.com",
+    "password": "AAaa11$$"
 }
