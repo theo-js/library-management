@@ -6,5 +6,6 @@ public record class RegisterAccountCommand(
     string FirstName,
     string LastName,
     string Email,
-    string Password
+    string Password,
+    string? PhoneNumber
 ) : IRequest<Guid> { }

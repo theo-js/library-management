@@ -18,6 +18,7 @@ public sealed class UserAccountService(UserManager<UserEntity> userManager) : IU
             LastName = request.LastName,
             Email = request.Email,
             EmailConfirmed = false,
+            PhoneNumber = request.PhoneNumber,
         };
 
         HandleIdentityErrors(await userManager.CreateAsync(newUser, request.Password));

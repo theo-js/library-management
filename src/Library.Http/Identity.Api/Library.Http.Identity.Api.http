@@ -5,9 +5,10 @@ POST {{host}}/accounts/register
 Content-Type: application/json
 
 {
-  "firstName": "Donald",
-  "lastName": "Duck",
-  "email": "contact+admin@theobayenet.com",
+  "firstName": "Allo",
+  "lastName": "Toulmonde",
+  "email": "contact+test9@theobayenet.com",
+  "phoneNumber": "+32488007995",
   "password": "AAaa11$$"
 }
 
@@ -16,7 +17,7 @@ POST {{host}}/accounts/signin
 Content-Type: application/json
 
 {
-    "email": "contact+admin@theobayenet.com",
+    "email": "contact+test9@theobayenet.com",
     "password": "AAaa11$$"
 }
 
@@ -27,6 +28,5 @@ X-Page-Size: 3
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiOWY5ODA0ZjMtOTA4OC00NTNmLWI0NmMtOWQ4ZTNlYmJjYzlkIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5NzgzMDEzNCwiZXhwIjoxNzk3ODMxMDM0LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.-Y0FXGQbhuv1qApnmSmM8EA9KrXlRSmw3CBA3ifvZEc
 
 ### Get user details (admin only feature)
-GET {{host}}/users/4fc189ff-e6a2-4d7e-917b-4991b8797ed6
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiOWY5ODA0ZjMtOTA4OC00NTNmLWI0NmMtOWQ4ZTNlYmJjYzlkIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5NzgzMDEzNCwiZXhwIjoxNzk3ODMxMDM0LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.-Y0FXGQbhuv1qApnmSmM8EA9KrXlRSmw3CBA3ifvZEc
-
+GET {{host}}/users/35fc1350-8d8f-4e2e-8b4f-79d333737570
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNWZjMTM1MC04ZDhmLTRlMmUtOGI0Zi03OWQzMzM3Mzc1NzAiLCJlbWFpbCI6ImNvbnRhY3QrdGVzdDlAdGhlb2JheWVuZXQuY29tIiwianRpIjoiZmE5ODE0NDktMjU3YS00ZDE0LWE3NTktMGYxNzI1ZDNjMDkyIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVmlzaXRvciIsIm5iZiI6MTc5NzgzMjQ4MSwiZXhwIjoxNzk3ODMzMzgxLCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.PxhuphMqTiZhyRyJ8rNNqYTmMRDERTLeo26aaZ3Nwv4

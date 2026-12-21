@@ -22,5 +22,10 @@ public class RegisterAccountCommandValidator : AbstractValidator<RegisterAccount
         RuleFor(x => x.Email).NotEmpty().EmailAddress();
 
         RuleFor(x => x.Password).NotEmpty();
+
+        // Accept null or valid phone number
+        RuleFor(x => x.PhoneNumber)
+            .Must(x => x?.BeValidPhoneNumber() ?? true)
+            .WithMessage("The phone number format is invalid.");
     }
 }

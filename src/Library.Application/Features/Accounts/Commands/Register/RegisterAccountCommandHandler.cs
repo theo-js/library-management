@@ -16,6 +16,7 @@ public class RegisterAccountCommandHandler(IUserAccountService userAccountServic
                 registerCommand.LastName,
                 registerCommand.Email,
                 registerCommand.Password,
+                registerCommand.PhoneNumber,
                 [UserRole.Visitor]
             )
         );
