@@ -12,4 +12,9 @@ public interface IUserRepository
         UserSearchParameters? userSearchParameters,
         CancellationToken cancellationToken
     );
+
+    public Task<UserDetailsResponse?> GetByIdAsync(
+        Guid UserId,
+        CancellationToken cancellationToken
+    );
 }

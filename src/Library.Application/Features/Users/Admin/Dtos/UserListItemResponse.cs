@@ -7,12 +7,5 @@ public sealed record class UserListItemResponse(
     string Email,
     bool EmailConfirmed,
     string PhoneNumber,
-    UserListItemUserResponse? CreatedBy,
-    DateTime CreatedAt,
-    UserListItemUserResponse? UpdatedBy,
-    DateTime? UpdatedAt,
-    UserListItemUserResponse? DeletedBy,
-    DateTime? DeletedAt
+    bool IsActive
 ) { }
-
-public sealed record class UserListItemUserResponse(Guid Id, string FirstName, string LastName) { }

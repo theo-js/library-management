@@ -39,9 +39,6 @@ public class UserRepository(AppDbContext dbContext) : IUserRepository
         return await query
             // TODO accept sort options
             .OrderBy(user => user.Id)
-            .Include(user => user.CreatedBy)
-            .Include(user => user.UpdatedBy)
-            .Include(user => user.DeletedBy)
             .Select(user => new UserListItemResponse(
                 user.Id,
                 user.FirstName,
@@ -49,6 +46,32 @@ public class UserRepository(AppDbContext dbContext) : IUserRepository
                 user.Email ?? "",
                 user.EmailConfirmed,
                 user.PhoneNumber ?? "",
+                user.IsActive
+            ))
+            .ToPagedResultAsync(page, pageSize, cancellationToken);
+    }
+
+    public async Task<UserDetailsResponse?> GetByIdAsync(
+        Guid UserId,
+        CancellationToken cancellationToken
+    )
+    {
+        var user = await dbContext
+            .Users.Include(user => user.CreatedBy)
+            .Include(user => user.UpdatedBy)
+            .Include(user => user.DeletedBy)
+            .Where(user => user.Id == UserId)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return user is not null
+            ? new UserDetailsResponse(
+                user.Id,
+                user.FirstName,
+                user.LastName,
+                user.Email ?? "",
+                user.EmailConfirmed,
+                user.PhoneNumber ?? "",
+                user.IsActive,
                 user.CreatedBy != null
                     ? new(user.CreatedBy.Id, user.CreatedBy.FirstName, user.CreatedBy.LastName)
                     : null,
@@ -61,7 +84,7 @@ public class UserRepository(AppDbContext dbContext) : IUserRepository
                     ? new(user.DeletedBy.Id, user.DeletedBy.FirstName, user.DeletedBy.LastName)
                     : null,
                 user.DeletedAt
-            ))
-            .ToPagedResultAsync(page, pageSize, cancellationToken);
+            )
+            : null;
     }
 }

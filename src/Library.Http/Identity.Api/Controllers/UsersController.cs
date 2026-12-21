@@ -1,5 +1,6 @@
 using Library.Application.Common.Models;
 using Library.Application.Features.Users.Admin.Dtos;
+using Library.Application.Features.Users.Admin.Queries.GetUserById;
 using Library.Application.Features.Users.Admin.Queries.SearchUsers;
 using Library.Http.Common.Authorization;
 using MediatR;
@@ -20,9 +21,8 @@ public class UsersController(ISender sender) : ControllerBase
         [FromQuery(Name = "s")] string? searchTerm,
         [FromQuery(Name = "c")] UserSearchCriteria? searchCriteria,
         CancellationToken cancellationToken
-    )
-    {
-        var pagedResult = await sender.Send(
+    ) =>
+        await sender.Send(
             new SearchUsersQuery(
                 string.IsNullOrEmpty(page) ? null : int.Parse(page),
                 string.IsNullOrEmpty(pageSize) ? null : int.Parse(pageSize),
@@ -32,6 +32,10 @@ public class UsersController(ISender sender) : ControllerBase
             cancellationToken
         );
 
-        return Ok(pagedResult);
-    }
+    [HttpGet]
+    [Route("{userId:Guid}")]
+    public async Task<ActionResult<UserDetailsResponse>> GetUserById(
+        Guid userId,
+        CancellationToken cancellationToken
+    ) => await sender.Send(new GetUserByIdQuery(userId), cancellationToken);
 }
