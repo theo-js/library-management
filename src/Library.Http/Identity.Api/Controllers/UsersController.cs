@@ -1,8 +1,10 @@
 using Library.Application.Common.Models;
+using Library.Application.Features.Users.Admin.Commands.EditUser;
 using Library.Application.Features.Users.Admin.Dtos;
 using Library.Application.Features.Users.Admin.Queries.GetUserById;
 using Library.Application.Features.Users.Admin.Queries.SearchUsers;
 using Library.Http.Common.Authorization;
+using Library.Http.Identity.Api.Dtos.Requests;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -32,10 +34,22 @@ public class UsersController(ISender sender) : ControllerBase
             cancellationToken
         );
 
-    [HttpGet]
-    [Route("{userId:Guid}")]
+    [HttpGet("{userId:Guid}")]
+    [Authorize(Policy = ApiAuthorizationPolicies.AdminOnly)]
     public async Task<ActionResult<UserDetailsResponse>> GetUserById(
         Guid userId,
         CancellationToken cancellationToken
     ) => await sender.Send(new GetUserByIdQuery(userId), cancellationToken);
+
+    [HttpPut("{userId:Guid}")]
+    [Authorize(Policy = ApiAuthorizationPolicies.AdminOnly)]
+    public async Task<ActionResult> EditUser(
+        Guid userId,
+        [FromBody] EditUserRequest editUserRequest,
+        CancellationToken cancellationToken
+    )
+    {
+        await sender.Send(editUserRequest.ToCommand(userId), cancellationToken);
+        return NoContent();
+    }
 }

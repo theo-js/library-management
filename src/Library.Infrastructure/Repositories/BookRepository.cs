@@ -106,6 +106,9 @@ public class BookRepository(AppDbContext dbContext, ICurrentUser currentUser) : 
         dbContext.Books.Add(book.ToPersistence());
     }
 
+    /// <summary>
+    /// Apply changes from the domain entity to the persistence entity
+    /// </summary>
     public void Update(Book book)
     {
         var bookEntity = dbContext.Books.Local.FirstOrDefault(trackedBook =>

@@ -1,9 +1,12 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Common.Models;
+using Library.Application.Exceptions;
+using Library.Application.Features.Users.Admin.Commands.EditUser;
 using Library.Application.Features.Users.Admin.Dtos;
 using Library.Application.Features.Users.Admin.Queries.SearchUsers;
 using Library.Infrastructure.Extensions;
 using Library.Infrastructure.Persistence;
+using Library.Infrastructure.Persistence.Mappers;
 using Microsoft.EntityFrameworkCore;
 
 namespace Library.Infrastructure.Repositories;
@@ -86,5 +89,17 @@ public class UserRepository(AppDbContext dbContext) : IUserRepository
                 user.DeletedAt
             )
             : null;
+    }
+
+    public async Task UpdateAsync(EditUserData editData, CancellationToken cancellationToken)
+    {
+        var user =
+            await dbContext
+                .Users.Where(user => user.Id == editData.UserId)
+                .FirstOrDefaultAsync(cancellationToken)
+            ?? throw new NotFoundException($"User with ID {editData.UserId} was not found.");
+
+        user.UpdateFromEditData(editData);
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

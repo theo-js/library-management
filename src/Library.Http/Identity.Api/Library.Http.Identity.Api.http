@@ -17,9 +17,10 @@ POST {{host}}/accounts/signin
 Content-Type: application/json
 
 {
-    "email": "contact+test9@theobayenet.com",
+    "email": "contact+admin@theobayenet.com",
     "password": "AAaa11$$"
 }
+
 
 ### Get paged users (admin only feature)
 GET {{host}}/users?s=donald&c=fullname
@@ -29,4 +30,15 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZ
 
 ### Get user details (admin only feature)
 GET {{host}}/users/35fc1350-8d8f-4e2e-8b4f-79d333737570
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNWZjMTM1MC04ZDhmLTRlMmUtOGI0Zi03OWQzMzM3Mzc1NzAiLCJlbWFpbCI6ImNvbnRhY3QrdGVzdDlAdGhlb2JheWVuZXQuY29tIiwianRpIjoiZmE5ODE0NDktMjU3YS00ZDE0LWE3NTktMGYxNzI1ZDNjMDkyIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVmlzaXRvciIsIm5iZiI6MTc5NzgzMjQ4MSwiZXhwIjoxNzk3ODMzMzgxLCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.PxhuphMqTiZhyRyJ8rNNqYTmMRDERTLeo26aaZ3Nwv4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiM2U4ZDUzYjItYjdiYy00MjY1LWE4NWUtMWFhMDNiNDQyZWU3IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzg5MjYzNSwiZXhwIjoxNzk3ODkzNTM1LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.ei01BX986fulqK-i9-t3nelj90DPpOdKTnIVJ9gwshk
+
+### Update user (admin only feature)
+PUT {{host}}/users/35fc1350-8d8f-4e2e-8b4f-79d333737570
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiM2U4ZDUzYjItYjdiYy00MjY1LWE4NWUtMWFhMDNiNDQyZWU3IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzg5MjYzNSwiZXhwIjoxNzk3ODkzNTM1LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.ei01BX986fulqK-i9-t3nelj90DPpOdKTnIVJ9gwshk
+
+{
+  "firstName": "Hello",
+  "lastName": "World",
+  "phoneNumber": "+32478224455"
+}

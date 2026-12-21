@@ -17,4 +17,19 @@ public interface IUserRepository
         Guid UserId,
         CancellationToken cancellationToken
     );
+
+    /// <summary>
+    /// Accept modifications and save
+    /// </summary>
+    public Task UpdateAsync(EditUserData editData, CancellationToken cancellationToken);
 }
+
+/// <summary>
+/// Accept modifications and save
+/// </summary>
+public sealed record class EditUserData(
+    Guid UserId,
+    string FirstName,
+    string LastName,
+    string? PhoneNumber
+) { }
