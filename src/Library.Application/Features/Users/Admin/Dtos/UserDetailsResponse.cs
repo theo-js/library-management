@@ -1,3 +1,5 @@
+using Library.Application.Common.Identity;
+
 namespace Library.Application.Features.Users.Admin.Dtos;
 
 public record class UserDetailsResponse(
@@ -8,6 +10,7 @@ public record class UserDetailsResponse(
     bool EmailConfirmed,
     string PhoneNumber,
     bool IsActive,
+    UserRole role,
     UserListItemUserResponse? CreatedBy,
     DateTime CreatedAt,
     UserListItemUserResponse? UpdatedBy,
