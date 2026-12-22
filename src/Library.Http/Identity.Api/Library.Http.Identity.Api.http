@@ -21,12 +21,20 @@ Content-Type: application/json
     "password": "AAaa11$$"
 }
 
+### Regenerate tokens
+POST {{host}}/auth/refresh
+Content-Type: application/json
+
+{
+    "refreshToken": "4_hvdQrHizUD1eDLgeJMsky7GtKVMt0K_nZPqXlLVqsUqKYVLFgI80OlLODjJDJyqZLrFLWb4iLjyR5_pkAS8Q"
+}
+
 ### Sign out
 POST {{host}}/auth/signout
 Content-Type: application/json
 
 {
-    "refreshToken": "swClBCswmrlkqEN2ru9yAuvWZY1m7PN364-4BzTXbnBqDImr9I1YMmAY9gfq_9lexOBmAhxptkNq1KjvEHPvSw"
+    "refreshToken": "4_hvdQrHizUD1eDLgeJMsky7GtKVMt0K_nZPqXlLVqsUqKYVLFgI80OlLODjJDJyqZLrFLWb4iLjyR5_pkAS8Q"
 }
 
 

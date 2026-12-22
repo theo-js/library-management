@@ -124,7 +124,8 @@ public sealed class JwtTokenService(
         var user = await userManager.FindByIdAsync(storedToken.UserId.ToString());
         if (
             user is null
-            || !await userManager.IsEmailConfirmedAsync(user)
+            // TODO verify email address
+            // || !await userManager.IsEmailConfirmedAsync(user)
             || await userManager.IsLockedOutAsync(user)
         )
             throw new ForbiddenException("Invalid refresh token.");

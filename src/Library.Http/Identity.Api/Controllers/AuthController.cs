@@ -1,3 +1,4 @@
+using Library.Application.Features.Auth.Commands.Refresh;
 using Library.Application.Features.Auth.Commands.SignIn;
 using Library.Application.Features.Auth.Commands.SignOut;
 using MediatR;
@@ -15,6 +16,13 @@ public class AuthController(ISender sender) : ControllerBase
         [FromBody] SignInCommand signInCommand,
         CancellationToken cancellationToken
     ) => await sender.Send(signInCommand, cancellationToken);
+
+    [HttpPost]
+    [Route("refresh")]
+    public async Task<ActionResult<RefreshResponse>> RefreshSession(
+        [FromBody] RefreshCommand refreshCommand,
+        CancellationToken cancellationToken
+    ) => await sender.Send(refreshCommand, cancellationToken);
 
     [HttpPost]
     [Route("signout")]
