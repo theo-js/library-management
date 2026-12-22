@@ -1,5 +1,4 @@
 using Library.Application.Common.Models;
-using Library.Application.Features.Users.Admin.Commands.SetRole;
 using Library.Application.Features.Users.Admin.Dtos;
 using Library.Application.Features.Users.Admin.Queries.GetUserById;
 using Library.Application.Features.Users.Admin.Queries.SearchUsers;
@@ -12,11 +11,11 @@ using Microsoft.AspNetCore.Mvc;
 namespace Library.Http.Identity.Api.Controllers;
 
 [Route("users")]
+[Authorize(Policy = ApiAuthorizationPolicies.AdminOnly)]
 [ApiController]
 public class UsersController(ISender sender) : ControllerBase
 {
     [HttpGet]
-    [Authorize(Policy = ApiAuthorizationPolicies.AdminOnly)]
     public async Task<ActionResult<PagedResult<UserListItemResponse>>> GetPagedUsers(
         [FromHeader(Name = "X-Page")] string? page,
         [FromHeader(Name = "X-Page-Size")] string? pageSize,
@@ -35,14 +34,12 @@ public class UsersController(ISender sender) : ControllerBase
         );
 
     [HttpGet("{userId:Guid}")]
-    [Authorize(Policy = ApiAuthorizationPolicies.AdminOnly)]
     public async Task<ActionResult<UserDetailsResponse>> GetUserById(
         Guid userId,
         CancellationToken cancellationToken
     ) => await sender.Send(new GetUserByIdQuery(userId), cancellationToken);
 
     [HttpPut("{userId:Guid}")]
-    [Authorize(Policy = ApiAuthorizationPolicies.AdminOnly)]
     public async Task<ActionResult> EditUser(
         Guid userId,
         [FromBody] EditUserRequest editUserRequest,
@@ -54,7 +51,6 @@ public class UsersController(ISender sender) : ControllerBase
     }
 
     [HttpPatch("{userId:Guid}/role")]
-    [Authorize(Policy = ApiAuthorizationPolicies.AdminOnly)]
     public async Task<ActionResult> SetUserRole(
         Guid userId,
         [FromBody] SetUserRoleRequest setUserRoleRequest,

@@ -5,9 +5,9 @@ POST {{host}}/accounts/register
 Content-Type: application/json
 
 {
-  "firstName": "Dr",
-  "lastName": "Seuss",
-  "email": "contact+admin@theobayenet.com",
+  "firstName": "Jean-Marc",
+  "lastName": "Morandini",
+  "email": "contact+visitor@theobayenet.com",
   "phoneNumber": "+32488007995",
   "password": "AAaa11$$"
 }
@@ -17,7 +17,7 @@ POST {{host}}/auth/signin
 Content-Type: application/json
 
 {
-    "email": "contact+admin@theobayenet.com",
+    "email": "contact+visitor@theobayenet.com",
     "password": "AAaa11$$"
 }
 
@@ -37,6 +37,20 @@ Content-Type: application/json
     "refreshToken": "4_hvdQrHizUD1eDLgeJMsky7GtKVMt0K_nZPqXlLVqsUqKYVLFgI80OlLODjJDJyqZLrFLWb4iLjyR5_pkAS8Q"
 }
 
+### Get currently authenticated user
+GET {{host}}/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2M2Q4YTEyMy0xNGQ3LTQwMTctOTdhOS0zZTdmY2M2ZGE3N2QiLCJlbWFpbCI6ImNvbnRhY3QrdmlzaXRvckB0aGVvYmF5ZW5ldC5jb20iLCJqdGkiOiJjZDZhMjhmYi0yMWIzLTQ5MDMtOTUyNS0yNTNlZmI3MGUxNDkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJWaXNpdG9yIiwibmJmIjoxNzk3OTY3OTY0LCJleHAiOjE3OTc5Njg4NjQsImlzcyI6IkxpYnJhcnkuSWRlbnRpdHkiLCJhdWQiOiJMaWJyYXJ5LkFwaXMifQ.P3-5x-uK3MYU2z1ItAEsABBVIMLVNgF1KOsDuiRn4-w
+
+### Edit user's own info
+PUT {{host}}/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2M2Q4YTEyMy0xNGQ3LTQwMTctOTdhOS0zZTdmY2M2ZGE3N2QiLCJlbWFpbCI6ImNvbnRhY3QrdmlzaXRvckB0aGVvYmF5ZW5ldC5jb20iLCJqdGkiOiJjZDZhMjhmYi0yMWIzLTQ5MDMtOTUyNS0yNTNlZmI3MGUxNDkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJWaXNpdG9yIiwibmJmIjoxNzk3OTY3OTY0LCJleHAiOjE3OTc5Njg4NjQsImlzcyI6IkxpYnJhcnkuSWRlbnRpdHkiLCJhdWQiOiJMaWJyYXJ5LkFwaXMifQ.P3-5x-uK3MYU2z1ItAEsABBVIMLVNgF1KOsDuiRn4-w
+Content-Type: application/json
+
+{
+  "firstName": "Jean-Marc",
+  "lastName": "Morandini",
+  "phoneNumber": "0475112233"
+}
 
 ### Get paged users (admin only feature)
 GET {{host}}/users?s=donald&c=fullname
