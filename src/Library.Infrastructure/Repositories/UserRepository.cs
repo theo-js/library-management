@@ -1,8 +1,8 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Common.Models;
 using Library.Application.Exceptions;
-using Library.Application.Features.Users.Admin.Dtos;
-using Library.Application.Features.Users.Admin.Queries.SearchUsers;
+using Library.Application.Features.Users.Dtos;
+using Library.Application.Features.Users.Queries.SearchUsers;
 using Library.Infrastructure.Extensions;
 using Library.Infrastructure.Persistence;
 using Library.Infrastructure.Persistence.Identity;

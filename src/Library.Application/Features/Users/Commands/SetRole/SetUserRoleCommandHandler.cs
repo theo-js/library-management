@@ -1,7 +1,7 @@
 using Library.Application.Abstractions.Identity;
 using MediatR;
 
-namespace Library.Application.Features.Users.Admin.Commands.SetRole;
+namespace Library.Application.Features.Users.Commands.SetRole;
 
 public class SetUserRoleCommandHandler(
     IUserAccountService userAccountService,

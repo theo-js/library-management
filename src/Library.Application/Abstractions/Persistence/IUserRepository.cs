@@ -1,6 +1,6 @@
 using Library.Application.Common.Models;
-using Library.Application.Features.Users.Admin.Dtos;
-using Library.Application.Features.Users.Admin.Queries.SearchUsers;
+using Library.Application.Features.Users.Dtos;
+using Library.Application.Features.Users.Queries.SearchUsers;
 
 namespace Library.Application.Abstractions.Persistence;
 

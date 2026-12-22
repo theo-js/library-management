@@ -1,8 +1,8 @@
 using Library.Application.Common.Models;
-using Library.Application.Features.Users.Admin.Dtos;
+using Library.Application.Features.Users.Dtos;
 using MediatR;
 
-namespace Library.Application.Features.Users.Admin.Queries.SearchUsers;
+namespace Library.Application.Features.Users.Queries.SearchUsers;
 
 public sealed record class SearchUsersQuery : IRequest<PagedResult<UserListItemResponse>>
 {

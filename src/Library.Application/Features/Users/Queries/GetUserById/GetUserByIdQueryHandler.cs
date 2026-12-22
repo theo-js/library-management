@@ -1,9 +1,9 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Exceptions;
-using Library.Application.Features.Users.Admin.Dtos;
+using Library.Application.Features.Users.Dtos;
 using MediatR;
 
-namespace Library.Application.Features.Users.Admin.Queries.GetUserById;
+namespace Library.Application.Features.Users.Queries.GetUserById;
 
 public class GetUserByIdQueryHandler(IUserRepository userRepository)
     : IRequestHandler<GetUserByIdQuery, UserDetailsResponse>

@@ -1,5 +1,4 @@
 using Library.Application.Abstractions.Persistence;
-using Library.Application.Features.Users.Admin.Commands.EditUser;
 using Library.Infrastructure.Persistence.Identity;
 
 namespace Library.Infrastructure.Persistence.Mappers;

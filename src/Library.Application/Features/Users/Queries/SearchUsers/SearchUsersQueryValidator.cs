@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Library.Application.Features.Users.Admin.Queries.SearchUsers;
+namespace Library.Application.Features.Users.Queries.SearchUsers;
 
 public class SearchUsersQueryValidator : AbstractValidator<SearchUsersQuery>
 {

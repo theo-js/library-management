@@ -1,4 +1,4 @@
-namespace Library.Application.Features.Users.Admin.Dtos;
+namespace Library.Application.Features.Users.Dtos;
 
 public sealed record class UserListItemResponse(
     Guid Id,

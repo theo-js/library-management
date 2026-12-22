@@ -1,7 +1,7 @@
 using Library.Application.Common.Models;
-using Library.Application.Features.Users.Admin.Dtos;
-using Library.Application.Features.Users.Admin.Queries.GetUserById;
-using Library.Application.Features.Users.Admin.Queries.SearchUsers;
+using Library.Application.Features.Users.Dtos;
+using Library.Application.Features.Users.Queries.GetUserById;
+using Library.Application.Features.Users.Queries.SearchUsers;
 using Library.Http.Common.Authorization;
 using Library.Http.Identity.Api.Dtos.Requests;
 using MediatR;

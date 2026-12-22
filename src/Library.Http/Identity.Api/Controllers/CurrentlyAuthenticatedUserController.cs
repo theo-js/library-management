@@ -1,10 +1,9 @@
 using Library.Application.Abstractions.Identity;
-using Library.Application.Features.Users.Admin.Dtos;
-using Library.Application.Features.Users.Admin.Queries.GetUserById;
+using Library.Application.Features.Users.Dtos;
+using Library.Application.Features.Users.Queries.GetUserById;
 using Library.Http.Identity.Api.Dtos.Requests;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Library.Http.Identity.Api.Controllers;

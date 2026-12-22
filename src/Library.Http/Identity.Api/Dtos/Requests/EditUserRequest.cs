@@ -1,4 +1,4 @@
-using Library.Application.Features.Users.Admin.Commands.EditUser;
+using Library.Application.Features.Users.Commands.EditUser;
 
 namespace Library.Http.Identity.Api.Dtos.Requests;
 

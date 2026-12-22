@@ -1,6 +1,6 @@
 using Library.Application.Common.Identity;
 
-namespace Library.Application.Features.Users.Admin.Dtos;
+namespace Library.Application.Features.Users.Dtos;
 
 public record class UserDetailsResponse(
     Guid Id,

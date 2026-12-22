@@ -2,7 +2,7 @@ using System;
 using FluentValidation;
 using Library.Application.Common.Validation;
 
-namespace Library.Application.Features.Users.Admin.Commands.EditUser;
+namespace Library.Application.Features.Users.Commands.EditUser;
 
 public class EditUserCommandValidator : AbstractValidator<EditUserCommand>
 {

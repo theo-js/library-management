@@ -1,9 +1,9 @@
 using Library.Application.Abstractions.Persistence;
 using Library.Application.Common.Models;
-using Library.Application.Features.Users.Admin.Dtos;
+using Library.Application.Features.Users.Dtos;
 using MediatR;
 
-namespace Library.Application.Features.Users.Admin.Queries.SearchUsers;
+namespace Library.Application.Features.Users.Queries.SearchUsers;
 
 public class SearchUsersQueryHandler(IUserRepository userRepository)
     : IRequestHandler<SearchUsersQuery, PagedResult<UserListItemResponse>>

@@ -1,5 +1,5 @@
 using Library.Application.Common.Identity;
-using Library.Application.Features.Users.Admin.Commands.SetRole;
+using Library.Application.Features.Users.Commands.SetRole;
 
 namespace Library.Http.Identity.Api.Dtos.Requests;
 
