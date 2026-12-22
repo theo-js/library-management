@@ -140,7 +140,7 @@ public sealed class JwtTokenService(
         // Revoke old refresh token.
         storedToken.RevokedAt = now;
 
-        // Generate & persist a new refresh tokenµ
+        // Generate & persist a new refresh token
         var newRefreshToken = GenerateRefreshToken();
         await PersistRefreshTokenAsync(user.Id, newRefreshToken, createdAt: now, cancellationToken);
 
@@ -173,5 +173,20 @@ public sealed class JwtTokenService(
         {
             throw new ForbiddenException("Invalid refresh token.");
         }
+    }
+
+    public async Task RevokeActiveRefreshTokensForUserAsync(
+        Guid userId,
+        CancellationToken cancellationToken
+    )
+    {
+        var now = timeProvider.GetUtcNow().UtcDateTime;
+
+        await dbContext
+            .RefreshTokens.Where(rt => rt.UserId == userId && rt.RevokedAt == null)
+            .ExecuteUpdateAsync(
+                setters => setters.SetProperty(rt => rt.RevokedAt, now),
+                cancellationToken
+            );
     }
 }

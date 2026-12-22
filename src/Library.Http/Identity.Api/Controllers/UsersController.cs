@@ -1,4 +1,5 @@
 using Library.Application.Common.Models;
+using Library.Application.Features.Users.Admin.Commands.SetRole;
 using Library.Application.Features.Users.Admin.Dtos;
 using Library.Application.Features.Users.Admin.Queries.GetUserById;
 using Library.Application.Features.Users.Admin.Queries.SearchUsers;
@@ -49,6 +50,18 @@ public class UsersController(ISender sender) : ControllerBase
     )
     {
         await sender.Send(editUserRequest.ToCommand(userId), cancellationToken);
+        return NoContent();
+    }
+
+    [HttpPatch("{userId:Guid}/role")]
+    [Authorize(Policy = ApiAuthorizationPolicies.AdminOnly)]
+    public async Task<ActionResult> SetUserRole(
+        Guid userId,
+        [FromBody] SetUserRoleRequest setUserRoleRequest,
+        CancellationToken cancellationToken
+    )
+    {
+        await sender.Send(setUserRoleRequest.ToCommand(userId), cancellationToken);
         return NoContent();
     }
 }

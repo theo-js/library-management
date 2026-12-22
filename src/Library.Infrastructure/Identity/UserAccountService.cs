@@ -1,10 +1,15 @@
 using Library.Application.Abstractions.Identity;
+using Library.Application.Exceptions;
+using Library.Domain.Exceptions;
+using Library.Infrastructure.Persistence;
 using Library.Infrastructure.Persistence.Identity;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Library.Infrastructure.Identity;
 
-public sealed class UserAccountService(UserManager<UserEntity> userManager) : IUserAccountService
+public sealed class UserAccountService(AppDbContext dbContext, UserManager<UserEntity> userManager)
+    : IUserAccountService
 {
     public async Task<Guid> RegisterAsync(RegisterUserRequest request)
     {
@@ -21,27 +26,69 @@ public sealed class UserAccountService(UserManager<UserEntity> userManager) : IU
             PhoneNumber = request.PhoneNumber,
         };
 
-        HandleIdentityErrors(await userManager.CreateAsync(newUser, request.Password));
+        (await userManager.CreateAsync(newUser, request.Password)).HandleIdentityErrors();
 
         // Add roles
         var roles = request.Roles.Select(role => role.ToPersistence());
-        HandleIdentityErrors(await userManager.AddToRolesAsync(newUser, roles));
+        (await userManager.AddToRolesAsync(newUser, roles)).HandleIdentityErrors();
 
         // Return user Guid
         return newUser.Id;
     }
 
-    private static void HandleIdentityErrors(IdentityResult identityResult)
+    public async Task UpdateRolesAsync(
+        Guid userId,
+        IReadOnlyCollection<Application.Common.Identity.UserRole> roles,
+        CancellationToken cancellationToken
+    )
     {
-        if (!identityResult.Succeeded)
+        // Find user
+        var user =
+            await userManager.FindByIdAsync(userId.ToString())
+            ?? throw new NotFoundException($"User with ID {userId} was not found.");
+
+        // Prevent removing last admin
+        var existingRoles = await userManager.GetRolesAsync(user);
+        bool willRemoveAdminRole =
+            existingRoles.Contains(UserRole.Administrator)
+            && !roles.Contains(Application.Common.Identity.UserRole.Administrator);
+        if (willRemoveAdminRole)
         {
-            var errors = string.Join(", ", identityResult.Errors.Select(e => e.Description));
-            throw new FluentValidation.ValidationException(
-                identityResult.Errors.Select(e => new FluentValidation.Results.ValidationFailure(
-                    e.Code,
-                    e.Description
-                ))
-            );
+            int adminsCount = await GetAdminsCount(cancellationToken);
+            if (adminsCount <= 1)
+                throw new CannotDeleteLastAdminException();
         }
+
+        // Start transaction
+        await using var transaction = await dbContext.Database.BeginTransactionAsync(
+            cancellationToken
+        );
+        try
+        {
+            // Remove all existing roles
+            (await userManager.RemoveFromRolesAsync(user, existingRoles)).HandleIdentityErrors();
+
+            // Add requested roles
+            (
+                await userManager.AddToRolesAsync(user, roles.Select(role => role.ToPersistence()))
+            ).HandleIdentityErrors();
+
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            throw;
+        }
+    }
+
+    private async Task<int> GetAdminsCount(CancellationToken cancellationToken)
+    {
+        return await (
+            from userRole in dbContext.UserRoles
+            join role in dbContext.Roles on userRole.RoleId equals role.Id
+            where role.Name == UserRole.Administrator
+            select userRole.UserId
+        ).CountAsync(cancellationToken);
     }
 }

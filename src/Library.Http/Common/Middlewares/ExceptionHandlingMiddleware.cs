@@ -32,6 +32,10 @@ public class ExceptionHandlingMiddleware(
                     StatusCodes.Status409Conflict,
                     "Book already archived"
                 ),
+                CannotDeleteLastAdminException => (
+                    StatusCodes.Status409Conflict,
+                    "Cannot delete last admin"
+                ),
                 DomainException => (
                     StatusCodes.Status422UnprocessableEntity,
                     "Business rule violation"

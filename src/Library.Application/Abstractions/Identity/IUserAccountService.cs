@@ -5,6 +5,12 @@ namespace Library.Application.Abstractions.Identity;
 public interface IUserAccountService
 {
     Task<Guid> RegisterAsync(RegisterUserRequest request);
+
+    Task UpdateRolesAsync(
+        Guid userId,
+        IReadOnlyCollection<UserRole> roles,
+        CancellationToken cancellationToken
+    );
 }
 
 public sealed record RegisterUserRequest(

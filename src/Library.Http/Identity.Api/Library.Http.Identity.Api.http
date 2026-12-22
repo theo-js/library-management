@@ -7,7 +7,7 @@ Content-Type: application/json
 {
   "firstName": "Dr",
   "lastName": "Seuss",
-  "email": "monpetitponey24+test@gmail.com",
+  "email": "contact+admin@theobayenet.com",
   "phoneNumber": "+32488007995",
   "password": "AAaa11$$"
 }
@@ -17,7 +17,7 @@ POST {{host}}/auth/signin
 Content-Type: application/json
 
 {
-    "email": "monpetitponey24+test@gmail.com",
+    "email": "contact+admin@theobayenet.com",
     "password": "AAaa11$$"
 }
 
@@ -46,15 +46,24 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZ
 
 ### Get user details (admin only feature)
 GET {{host}}/users/35fc1350-8d8f-4e2e-8b4f-79d333737570
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiM2U4ZDUzYjItYjdiYy00MjY1LWE4NWUtMWFhMDNiNDQyZWU3IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzg5MjYzNSwiZXhwIjoxNzk3ODkzNTM1LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.ei01BX986fulqK-i9-t3nelj90DPpOdKTnIVJ9gwshk
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiNTQ1OWVjMmYtNTQxMC00NGU0LWJiYzUtZTY4NzdkN2FiN2I1IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5NzkzMDg4NywiZXhwIjoxNzk3OTMxNzg3LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.v58roxzB95SIiTph851BcY0wmptZL6tiDEv8c5qW5GU
 
 ### Update user (admin only feature)
 PUT {{host}}/users/35fc1350-8d8f-4e2e-8b4f-79d333737570
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiM2U4ZDUzYjItYjdiYy00MjY1LWE4NWUtMWFhMDNiNDQyZWU3IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzg5MjYzNSwiZXhwIjoxNzk3ODkzNTM1LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.ei01BX986fulqK-i9-t3nelj90DPpOdKTnIVJ9gwshk
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiN2Q2YjQ1NjAtYmJlNS00YjljLThkY2ItZjk2ZDFhZjVkNmQwIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5NzkyODI4MiwiZXhwIjoxNzk3OTI5MTgyLCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.zdxOAhPyFNzXH__Kyg5y8lmpEZEihYoVbvD0nluje-s
 
 {
   "firstName": "Hello",
   "lastName": "World",
   "phoneNumber": "+32478224455"
+}
+
+### Set user role (admin only feature)
+PATCH {{host}}/users/35fc1350-8d8f-4e2e-8b4f-79d333737570/role
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiNTQ1OWVjMmYtNTQxMC00NGU0LWJiYzUtZTY4NzdkN2FiN2I1IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5NzkzMDg4NywiZXhwIjoxNzk3OTMxNzg3LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.v58roxzB95SIiTph851BcY0wmptZL6tiDEv8c5qW5GU
+
+{
+  "role": "Librarian"
 }
