@@ -1,7 +1,7 @@
 using Library.Application.Abstractions.Identity;
 using MediatR;
 
-namespace Library.Application.Features.Accounts.Commands.SignOut;
+namespace Library.Application.Features.Auth.Commands.SignOut;
 
 public class SignOutCommandHandler(ITokenService tokenService) : IRequestHandler<SignOutCommand>
 {

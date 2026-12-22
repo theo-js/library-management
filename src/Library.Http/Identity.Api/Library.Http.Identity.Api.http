@@ -5,20 +5,28 @@ POST {{host}}/accounts/register
 Content-Type: application/json
 
 {
-  "firstName": "Allo",
-  "lastName": "Toulmonde",
-  "email": "contact+test9@theobayenet.com",
+  "firstName": "Dr",
+  "lastName": "Seuss",
+  "email": "monpetitponey24+test@gmail.com",
   "phoneNumber": "+32488007995",
   "password": "AAaa11$$"
 }
 
 ### Sign in
-POST {{host}}/accounts/signin
+POST {{host}}/auth/signin
 Content-Type: application/json
 
 {
-    "email": "contact+admin@theobayenet.com",
+    "email": "monpetitponey24+test@gmail.com",
     "password": "AAaa11$$"
+}
+
+### Sign out
+POST {{host}}/auth/signout
+Content-Type: application/json
+
+{
+    "refreshToken": "swClBCswmrlkqEN2ru9yAuvWZY1m7PN364-4BzTXbnBqDImr9I1YMmAY9gfq_9lexOBmAhxptkNq1KjvEHPvSw"
 }
 
 

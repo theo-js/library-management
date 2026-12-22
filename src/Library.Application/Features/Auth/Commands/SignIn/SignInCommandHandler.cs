@@ -1,7 +1,7 @@
 using Library.Application.Abstractions.Identity;
 using MediatR;
 
-namespace Library.Application.Features.Accounts.Commands.SignIn;
+namespace Library.Application.Features.Auth.Commands.SignIn;
 
 public class SignInCommandHandler(IUserAuthenticator userAuthenticator, ITokenService tokenService)
     : IRequestHandler<SignInCommand, SignInResponse>

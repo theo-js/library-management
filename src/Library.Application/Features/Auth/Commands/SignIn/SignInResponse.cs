@@ -1,4 +1,4 @@
-namespace Library.Application.Features.Accounts.Commands.SignIn;
+namespace Library.Application.Features.Auth.Commands.SignIn;
 
 public record class SignInResponse(
     string AccessToken,
