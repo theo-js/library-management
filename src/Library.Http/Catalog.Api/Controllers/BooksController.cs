@@ -6,7 +6,7 @@ using Library.Application.Features.Books.Common.Queries.SearchBooks;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Library.Http.Catalog.Api.Controllers.Books;
+namespace Library.Http.Catalog.Api.Controllers;
 
 [Route("books")]
 [ApiController]

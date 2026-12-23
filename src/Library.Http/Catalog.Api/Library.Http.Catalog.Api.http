@@ -1,12 +1,18 @@
 @host = http://localhost:9000
 
-### Get all books with pagination
+### Get all public books with pagination
 # GET {{host}}/books?s=lemony&c=author
 GET {{host}}/books
 Accept: application/json
 X-Page: 1
 X-Page-Size: 10
 
-### Get book by id
+### Get public book by id
 GET {{host}}/books/73fdb142-b83b-42b2-901b-0602bb348718
 Accept: application/json
+
+### Get user's own borrowing history
+GET {{host}}/users/me/borrowings
+X-Page: 1
+X-Page-Size: 10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiNjU1ZGY2MTgtYzM0Yi00MTlkLWIwMzUtNDIxMjc5MTIzZDFlIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzk5ODQzMSwiZXhwIjoxNzk3OTk5MzMxLCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.egbPWOsL7CsGDJjQR3CH8Ekx0IwaDUrGCUxKFotpmQY
