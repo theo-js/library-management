@@ -5,10 +5,10 @@ POST {{host}}/accounts/register
 Content-Type: application/json
 
 {
-  "firstName": "Jean-Marc",
-  "lastName": "Morandini",
-  "email": "contact+visitor@theobayenet.com",
-  "phoneNumber": "+32488007995",
+  "firstName": "Merlin",
+  "lastName": "Lenchanteur",
+  "email": "contact+librarian@theobayenet.com",
+  "phoneNumber": "+32488007996",
   "password": "AAaa11$$"
 }
 
@@ -17,7 +17,7 @@ POST {{host}}/auth/signin
 Content-Type: application/json
 
 {
-    "email": "contact+visitor@theobayenet.com",
+    "email": "contact+admin@theobayenet.com",
     "password": "AAaa11$$"
 }
 
@@ -52,6 +52,12 @@ Content-Type: application/json
   "phoneNumber": "0475112233"
 }
 
+### Get user's own borrowing history
+GET {{host}}/users/me/borrowings
+X-Page: 1
+X-Page-Size: 10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiNjU1ZGY2MTgtYzM0Yi00MTlkLWIwMzUtNDIxMjc5MTIzZDFlIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzk5ODQzMSwiZXhwIjoxNzk3OTk5MzMxLCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.egbPWOsL7CsGDJjQR3CH8Ekx0IwaDUrGCUxKFotpmQY
+
 ### Get paged users (admin only feature)
 GET {{host}}/users?s=donald&c=fullname
 X-Page: 1
@@ -59,8 +65,12 @@ X-Page-Size: 3
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiOWY5ODA0ZjMtOTA4OC00NTNmLWI0NmMtOWQ4ZTNlYmJjYzlkIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5NzgzMDEzNCwiZXhwIjoxNzk3ODMxMDM0LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.-Y0FXGQbhuv1qApnmSmM8EA9KrXlRSmw3CBA3ifvZEc
 
 ### Get user details (admin only feature)
-GET {{host}}/users/35fc1350-8d8f-4e2e-8b4f-79d333737570
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiNTQ1OWVjMmYtNTQxMC00NGU0LWJiYzUtZTY4NzdkN2FiN2I1IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5NzkzMDg4NywiZXhwIjoxNzk3OTMxNzg3LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.v58roxzB95SIiTph851BcY0wmptZL6tiDEv8c5qW5GU
+GET {{host}}/users/771e28f5-7a45-4a09-9bc0-c3861321db3b
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiNjU1ZGY2MTgtYzM0Yi00MTlkLWIwMzUtNDIxMjc5MTIzZDFlIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzk5ODQzMSwiZXhwIjoxNzk3OTk5MzMxLCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.egbPWOsL7CsGDJjQR3CH8Ekx0IwaDUrGCUxKFotpmQY
+
+### Get user borrowing history (admin only feature)
+GET {{host}}/users/771e28f5-7a45-4a09-9bc0-c3861321db3b/borrowings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiNjU1ZGY2MTgtYzM0Yi00MTlkLWIwMzUtNDIxMjc5MTIzZDFlIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzk5ODQzMSwiZXhwIjoxNzk3OTk5MzMxLCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.egbPWOsL7CsGDJjQR3CH8Ekx0IwaDUrGCUxKFotpmQY
 
 ### Update user (admin only feature)
 PUT {{host}}/users/35fc1350-8d8f-4e2e-8b4f-79d333737570
@@ -74,9 +84,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZ
 }
 
 ### Set user role (admin only feature)
-PATCH {{host}}/users/35fc1350-8d8f-4e2e-8b4f-79d333737570/role
+PATCH {{host}}/users/771e28f5-7a45-4a09-9bc0-c3861321db3b/role
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiNTQ1OWVjMmYtNTQxMC00NGU0LWJiYzUtZTY4NzdkN2FiN2I1IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5NzkzMDg4NywiZXhwIjoxNzk3OTMxNzg3LCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.v58roxzB95SIiTph851BcY0wmptZL6tiDEv8c5qW5GU
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NjM4NDZhZi04MDJlLTQ3MzYtYTkyNy1lMGM1MzAzYTQ3NGYiLCJlbWFpbCI6ImNvbnRhY3QrYWRtaW5AdGhlb2JheWVuZXQuY29tIiwianRpIjoiNjU1ZGY2MTgtYzM0Yi00MTlkLWIwMzUtNDIxMjc5MTIzZDFlIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW5pc3RyYXRvciIsIm5iZiI6MTc5Nzk5ODQzMSwiZXhwIjoxNzk3OTk5MzMxLCJpc3MiOiJMaWJyYXJ5LklkZW50aXR5IiwiYXVkIjoiTGlicmFyeS5BcGlzIn0.egbPWOsL7CsGDJjQR3CH8Ekx0IwaDUrGCUxKFotpmQY
 
 {
   "role": "Librarian"
