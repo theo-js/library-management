@@ -19,4 +19,8 @@ public class BookBorrowingEntity : AuditableEntity
     // Book copy
     public Guid BorrowedBookCopyId { get; set; }
     public BookCopyEntity? BorrowedBookCopy { get; set; }
+
+    // Reservation
+    public Guid? ReservationId { get; set; }
+    public BookReservationEntity? Reservation { get; set; }
 }

@@ -13,4 +13,5 @@ public class BookCopyEntity : SoftDeletableEntity
 
     public BookEntity? Book { get; set; }
     public ICollection<BookBorrowingEntity> BorrowingsHistory { get; set; } = [];
+    public ICollection<BookReservationEntity> ReservationsHistory { get; set; } = [];
 }

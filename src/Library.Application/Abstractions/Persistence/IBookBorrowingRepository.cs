@@ -13,4 +13,10 @@ public interface IBookBorrowingRepository
         int PageSize,
         CancellationToken cancellationToken
     );
+
+    Task<bool> HasUserPendingBorrowingForBook(
+        Guid userId,
+        Guid bookId,
+        CancellationToken cancellationToken
+    );
 }

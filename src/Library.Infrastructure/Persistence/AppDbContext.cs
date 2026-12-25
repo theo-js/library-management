@@ -14,6 +14,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUser c
     public DbSet<BookEntity> Books => Set<BookEntity>();
     public DbSet<BookCopyEntity> BookCopies => Set<BookCopyEntity>();
     public DbSet<BookBorrowingEntity> BookBorrowings => Set<BookBorrowingEntity>();
+    public DbSet<BookReservationEntity> BookReservations => Set<BookReservationEntity>();
 
     public DbSet<RefreshTokenEntity> RefreshTokens => Set<RefreshTokenEntity>();
 

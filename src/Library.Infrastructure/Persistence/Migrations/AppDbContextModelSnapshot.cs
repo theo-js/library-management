@@ -43,6 +43,9 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.Property<DateOnly>("ExpectedReturnDate")
                         .HasColumnType("date");
 
+                    b.Property<Guid?>("ReservationId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateOnly?>("ReturnedAt")
                         .HasColumnType("date");
 
@@ -62,6 +65,10 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.HasIndex("BorrowerId");
 
                     b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("ReservationId")
+                        .IsUnique()
+                        .HasFilter("[ReservationId] IS NOT NULL");
 
                     b.HasIndex("UpdatedByUserId");
 
@@ -169,7 +176,82 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.ToTable("Book");
                 });
 
-            modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.UserEntity", b =>
+            modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.BookReservationEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("BookCopyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("CancellerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FulfilledAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("RequestedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("RequesterId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookCopyId");
+
+                    b.HasIndex("CancellerId");
+
+                    b.HasIndex("RequesterId");
+
+                    b.ToTable("BookReservations");
+                });
+
+            modelBuilder.Entity("Library.Infrastructure.Persistence.Identity.RefreshTokenEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.ToTable("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Library.Infrastructure.Persistence.Identity.UserEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -268,43 +350,6 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.HasIndex("UpdatedByUserId");
 
                     b.ToTable("AspNetUsers", (string)null);
-                });
-
-            modelBuilder.Entity("Library.Infrastructure.Persistence.Identity.RefreshTokenEntity", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("RevokedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("rowversion");
-
-                    b.Property<string>("TokenHash")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("nvarchar(64)");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TokenHash")
-                        .IsUnique();
-
-                    b.ToTable("RefreshTokens");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", b =>
@@ -446,18 +491,22 @@ namespace Library.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "Borrower")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "Borrower")
                         .WithMany("BorrowedBooks")
                         .HasForeignKey("BorrowerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "CreatedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "UpdatedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Entities.BookReservationEntity", "Reservation")
+                        .WithMany()
+                        .HasForeignKey("ReservationId");
+
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -467,6 +516,8 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.Navigation("Borrower");
 
                     b.Navigation("CreatedBy");
+
+                    b.Navigation("Reservation");
 
                     b.Navigation("UpdatedBy");
                 });
@@ -479,17 +530,17 @@ namespace Library.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "CreatedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "DeletedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "DeletedBy")
                         .WithMany()
                         .HasForeignKey("DeletedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "UpdatedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -505,17 +556,17 @@ namespace Library.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.BookEntity", b =>
                 {
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "CreatedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "DeletedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "DeletedBy")
                         .WithMany()
                         .HasForeignKey("DeletedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "UpdatedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -527,19 +578,44 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.Navigation("UpdatedBy");
                 });
 
-            modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.UserEntity", b =>
+            modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.BookReservationEntity", b =>
                 {
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "CreatedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Entities.BookCopyEntity", "BookCopy")
+                        .WithMany("ReservationsHistory")
+                        .HasForeignKey("BookCopyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "Canceller")
+                        .WithMany("CancelledBookReservations")
+                        .HasForeignKey("CancellerId");
+
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "Requester")
+                        .WithMany("RequestedBookReservations")
+                        .HasForeignKey("RequesterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BookCopy");
+
+                    b.Navigation("Canceller");
+
+                    b.Navigation("Requester");
+                });
+
+            modelBuilder.Entity("Library.Infrastructure.Persistence.Identity.UserEntity", b =>
+                {
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "DeletedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "DeletedBy")
                         .WithMany()
                         .HasForeignKey("DeletedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", "UpdatedBy")
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -562,7 +638,7 @@ namespace Library.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
                 {
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", null)
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -571,7 +647,7 @@ namespace Library.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
                 {
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", null)
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -586,7 +662,7 @@ namespace Library.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", null)
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -595,7 +671,7 @@ namespace Library.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
                 {
-                    b.HasOne("Library.Infrastructure.Persistence.Entities.UserEntity", null)
+                    b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -605,6 +681,8 @@ namespace Library.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.BookCopyEntity", b =>
                 {
                     b.Navigation("BorrowingsHistory");
+
+                    b.Navigation("ReservationsHistory");
                 });
 
             modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.BookEntity", b =>
@@ -612,9 +690,13 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.Navigation("Copies");
                 });
 
-            modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.UserEntity", b =>
+            modelBuilder.Entity("Library.Infrastructure.Persistence.Identity.UserEntity", b =>
                 {
                     b.Navigation("BorrowedBooks");
+
+                    b.Navigation("CancelledBookReservations");
+
+                    b.Navigation("RequestedBookReservations");
                 });
 #pragma warning restore 612, 618
         }

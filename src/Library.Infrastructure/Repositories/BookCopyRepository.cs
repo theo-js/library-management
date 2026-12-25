@@ -7,7 +7,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Library.Infrastructure.Repositories;
 
-public class BookCopyRepository(AppDbContext dbContext) : IBookCopyRepository
+public class BookCopyRepository(AppDbContext dbContext, TimeProvider timeProvider)
+    : IBookCopyRepository
 {
     public async Task<BookCopy?> GetByIdAsync(Guid bookCopyId, CancellationToken cancellationToken)
     {
@@ -48,6 +49,43 @@ public class BookCopyRepository(AppDbContext dbContext) : IBookCopyRepository
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<BookCopy?> GetBookFirstAvailableCopy(
+        Guid bookId,
+        CancellationToken cancellationToken
+    )
+    {
+        var bookCopyEntity = await dbContext
+            .BookCopies.Where(copy => copy.BookId == bookId)
+            .Where(copy => copy.BorrowingsHistory.All(borrowing => borrowing.ReturnedAt.HasValue)) // N.B. depending on the final use case, we might want to exclude the reserved copies as well
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return bookCopyEntity?.ToDomain(null);
+    }
+
+    public async Task<BookCopy?> GetBookCopyWithLowestDemandAsync(
+        Guid bookId,
+        CancellationToken cancellationToken
+    )
+    {
+        var now = timeProvider.GetUtcNow();
+
+        var bookCopyEntity = await dbContext
+            .BookCopies.Where(copy => copy.BookId == bookId)
+            .OrderBy(copy =>
+                // Count active reservations
+                copy.ReservationsHistory.Count(reservation =>
+                    reservation.CancelledAt == null
+                    && (reservation.ExpiresAt == null || reservation.ExpiresAt > now)
+                    && reservation.FulfilledAt == null
+                )
+                // Add current borrowing to the score if any
+                + (copy.BorrowingsHistory.Any(borrowing => borrowing.ReturnedAt == null) ? 1 : 0)
+            )
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return bookCopyEntity?.ToDomain(null);
+    }
+
     public void AddToBook(BookCopy bookCopy, Guid bookId)
     {
         var bookEntity = bookCopy.ToPersistence();
@@ -57,11 +95,10 @@ public class BookCopyRepository(AppDbContext dbContext) : IBookCopyRepository
 
     public void Update(BookCopy bookCopy)
     {
-        var bookEntity = dbContext.BookCopies.Local.FirstOrDefault(trackedBookCopy =>
-            trackedBookCopy.Id == bookCopy.Id
-        );
-        if (bookEntity == null)
-            throw new InvalidOperationException("BookCopy not tracked");
+        var bookEntity =
+            dbContext.BookCopies.Local.FirstOrDefault(trackedBookCopy =>
+                trackedBookCopy.Id == bookCopy.Id
+            ) ?? throw new InvalidOperationException("BookCopy not tracked");
 
         bookEntity.UpdateFromDomain(bookCopy);
     }

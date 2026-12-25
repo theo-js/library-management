@@ -1,16 +1,19 @@
+using Library.Application.Abstractions.Identity;
 using Library.Application.Common.Models;
+using Library.Application.Features.Books.Catalog.Commands.SubmitReservation;
 using Library.Application.Features.Books.Catalog.Dtos;
 using Library.Application.Features.Books.Catalog.Queries.GetBookById;
 using Library.Application.Features.Books.Catalog.Queries.SearchBooks;
 using Library.Application.Features.Books.Common.Queries.SearchBooks;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Library.Http.Catalog.Api.Controllers;
 
 [Route("books")]
 [ApiController]
-public class BooksController(ISender sender) : ControllerBase
+public class BooksController(ISender sender, ICurrentUser currentUser) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<PagedResult<BookListItemCatalogDto>>> SearchAllBooks(
@@ -48,4 +51,16 @@ public class BooksController(ISender sender) : ControllerBase
 
         return Ok(bookResponse);
     }
+
+    [HttpPost]
+    [Route("{bookId:Guid}/submit-reservation")]
+    [Authorize]
+    public async Task<ActionResult<SubmitReservationResponse>> SubmitReservation(
+        Guid bookId,
+        CancellationToken cancellationToken
+    ) =>
+        await sender.Send(
+            new SubmitReservationCommand(bookId, (Guid)currentUser.UserId!),
+            cancellationToken
+        );
 }

@@ -27,6 +27,12 @@ public class BookBorrowingConfiguration : IEntityTypeConfiguration<BookBorrowing
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 
+        // Apply Reservation (optional) 1 (not many) - 1 borrowing relationship
+        builder
+            .HasIndex(bb => bb.ReservationId)
+            .IsUnique()
+            .HasFilter("[ReservationId] IS NOT NULL");
+
         builder.ConfigureAuditable();
     }
 }

@@ -57,4 +57,19 @@ public class BookBorrowingRepository(AppDbContext dbContext) : IBookBorrowingRep
             ))
             .ToPagedResultAsync(page, pageSize, cancellationToken);
     }
+
+    public async Task<bool> HasUserPendingBorrowingForBook(
+        Guid userId,
+        Guid bookId,
+        CancellationToken cancellationToken
+    ) =>
+        await dbContext.BookBorrowings.AnyAsync(
+            borrowing =>
+                borrowing.BorrowerId == userId
+                && borrowing.BorrowedBookCopy != null
+                && borrowing.BorrowedBookCopy.Book != null
+                && borrowing.BorrowedBookCopy.Book.Id == bookId
+                && borrowing.ReturnedAt == null,
+            cancellationToken
+        );
 }

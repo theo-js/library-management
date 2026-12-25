@@ -36,6 +36,14 @@ public class ExceptionHandlingMiddleware(
                     StatusCodes.Status409Conflict,
                     "Cannot delete last admin"
                 ),
+                CannotSubmitReservationForBookWithPendingReservationException => (
+                    StatusCodes.Status409Conflict,
+                    "User already has a pending reservation."
+                ),
+                CannotSubmitReservationForBookWithPendingBorrowingException => (
+                    StatusCodes.Status409Conflict,
+                    "User already has a pending borrowing."
+                ),
                 DomainException => (
                     StatusCodes.Status422UnprocessableEntity,
                     "Business rule violation"

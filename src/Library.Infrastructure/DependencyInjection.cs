@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IBookCopyRepository, BookCopyRepository>();
         services.AddScoped<IBookBorrowingRepository, BookBorrowingRepository>();
+        services.AddScoped<IBookReservationRepository, BookReservationRepository>();
 
         return services;
     }

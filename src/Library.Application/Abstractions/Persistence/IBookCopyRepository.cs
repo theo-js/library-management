@@ -12,6 +12,16 @@ public interface IBookCopyRepository
         CancellationToken cancellationToken
     );
 
+    public Task<BookCopy?> GetBookFirstAvailableCopy(
+        Guid bookId,
+        CancellationToken cancellationToken
+    );
+
+    public Task<BookCopy?> GetBookCopyWithLowestDemandAsync(
+        Guid bookId,
+        CancellationToken cancellationToken
+    );
+
     public void AddToBook(BookCopy bookCopy, Guid bookId);
     public void Update(BookCopy bookCopy);
 }

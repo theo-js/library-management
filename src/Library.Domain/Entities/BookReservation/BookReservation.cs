@@ -1,0 +1,63 @@
+using Library.Domain.Common;
+using Library.Domain.Enums;
+
+namespace Library.Domain.Entities;
+
+public class BookReservation
+    : Entity,
+        IEntity<
+            BookReservation,
+            BookReservationProps,
+            BookReservationCreationProps,
+            BookReservationReconstitutionProps
+        >
+{
+    public DateTime RequestedAt { get; private set; }
+    public Guid RequesterId { get; private set; }
+    public DateTime? CancelledAt { get; private set; }
+    public Guid? CancellerId { get; private set; }
+    public DateTime? FulfilledAt { get; private set; }
+    public DateTime? ExpiresAt { get; private set; }
+
+    public Guid BookCopyId { get; private set; }
+
+    public BookReservationStatus GetStatus(DateTime utcNow)
+    {
+        if (CancelledAt.HasValue)
+            return BookReservationStatus.Cancelled;
+        if (ExpiresAt.HasValue && ExpiresAt <= utcNow)
+            return BookReservationStatus.Expired;
+        if (FulfilledAt.HasValue)
+            return BookReservationStatus.Fulfilled;
+        return BookReservationStatus.Pending;
+    }
+
+    private BookReservation(BookReservationProps props)
+        : base(props)
+    {
+        BookCopyId = props.BookCopyId;
+        RequesterId = props.RequesterId;
+        RequestedAt = props.RequestedAt;
+        CancelledAt = props.CancelledAt;
+        CancellerId = props.CancellerId;
+        ExpiresAt = props.ExpiresAt;
+        FulfilledAt = props.FulfilledAt;
+    }
+
+    public static BookReservation Create(BookReservationCreationProps props) =>
+        new(
+            new()
+            {
+                BookCopyId = props.BookCopyId,
+                RequesterId = props.RequesterId,
+                RequestedAt = DateTime.UtcNow,
+                CancelledAt = null,
+                CancellerId = null,
+                ExpiresAt = null,
+                FulfilledAt = null,
+            }
+        );
+
+    public static BookReservation Reconstitute(BookReservationReconstitutionProps props) =>
+        new(props);
+}

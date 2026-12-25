@@ -11,6 +11,8 @@ public class UserEntity() : IdentityUser<Guid>, ISoftDeletableEntity // We need 
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public ICollection<BookBorrowingEntity> BorrowedBooks { get; set; } = [];
+    public ICollection<BookReservationEntity> RequestedBookReservations { get; set; } = [];
+    public ICollection<BookReservationEntity> CancelledBookReservations { get; set; } = [];
     public bool IsActive { get; set; } = true;
 
     public DateTime CreatedAt { get; set; }
