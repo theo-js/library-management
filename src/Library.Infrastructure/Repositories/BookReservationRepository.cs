@@ -1,5 +1,9 @@
+using System.ComponentModel;
 using Library.Application.Abstractions.Persistence;
+using Library.Application.Common.Models;
+using Library.Application.Features.Users.Queries.GetUserReservationHistory;
 using Library.Domain.Entities;
+using Library.Infrastructure.Extensions;
 using Library.Infrastructure.Persistence;
 using Library.Infrastructure.Persistence.Mappers;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +13,41 @@ namespace Library.Infrastructure.Repositories;
 public class BookReservationRepository(AppDbContext dbContext, TimeProvider timeProvider)
     : IBookReservationRepository
 {
+    public async Task<
+        PagedResult<IBookReservationRepository.ReservationAndBorrowing>
+    > GetUserReservationHistoryAsync(
+        Guid userId,
+        GetUserReservationQuerySort sort,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken
+    )
+    {
+        var query = dbContext
+            .BookReservations.AsNoTracking()
+            .Where(reservation => reservation.RequesterId == userId);
+
+        query = sort switch
+        {
+            GetUserReservationQuerySort.RequestedAtAsc => query.OrderBy(reservation =>
+                reservation.RequestedAt
+            ),
+            GetUserReservationQuerySort.RequestedAtDesc => query.OrderByDescending(reservation =>
+                reservation.RequestedAt
+            ),
+            _ => throw new InvalidEnumArgumentException(),
+        };
+
+        return await query
+            .Select(reservationEntity => new IBookReservationRepository.ReservationAndBorrowing(
+                reservationEntity.ToDomain(),
+                reservationEntity.FulfilledByBorrowing != null
+                    ? reservationEntity.FulfilledByBorrowing.ToDomain()
+                    : null
+            ))
+            .ToPagedResultAsync(page, pageSize, cancellationToken);
+    }
+
     public async Task<bool> HasUserPendingReservationForBook(
         Guid userId,
         Guid bookId,

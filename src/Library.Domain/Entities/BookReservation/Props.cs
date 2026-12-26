@@ -13,13 +13,21 @@ public record class BookReservationProps : IEntityProps
     public required DateTime? CancelledAt { get; set; }
     public required Guid? CancellerId { get; set; }
 
+    public required DateTime? ReadyForPickupAt { get; set; }
     public required DateTime? FulfilledAt { get; set; }
     public required DateTime? ExpiresAt { get; set; }
 }
 
 [Facet(
     typeof(BookReservationProps),
-    exclude: ["RequestedAt", "CancelledAt", "CancellerId", "FulfilledAt", "ExpiresAt"],
+    exclude: [
+        "RequestedAt",
+        "CancelledAt",
+        "CancellerId",
+        "ReadyForPickupAt",
+        "FulfilledAt",
+        "ExpiresAt",
+    ],
     PreserveRequiredProperties = true
 )]
 public partial class BookReservationCreationProps : IEntityCreationProps { }

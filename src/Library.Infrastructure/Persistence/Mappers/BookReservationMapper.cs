@@ -15,6 +15,7 @@ public static class BookReservationMapper
                 RequesterId = bookReservationEntity.RequesterId,
                 CancelledAt = bookReservationEntity.CancelledAt,
                 CancellerId = bookReservationEntity.CancellerId,
+                ReadyForPickupAt = bookReservationEntity.ReadyForPickupAt,
                 ExpiresAt = bookReservationEntity.ExpiresAt,
                 FulfilledAt = bookReservationEntity.FulfilledAt,
             }
@@ -29,6 +30,7 @@ public static class BookReservationMapper
             RequesterId = bookReservation.RequesterId,
             CancelledAt = bookReservation.CancelledAt,
             CancellerId = bookReservation.CancellerId,
+            ReadyForPickupAt = bookReservation.ReadyForPickupAt,
             ExpiresAt = bookReservation.ExpiresAt,
             FulfilledAt = bookReservation.FulfilledAt,
         };
@@ -43,6 +45,7 @@ public static class BookReservationMapper
         bookReservationEntity.RequesterId = bookReservation.RequesterId;
         bookReservationEntity.CancelledAt = bookReservation.CancelledAt;
         bookReservationEntity.CancellerId = bookReservation.CancellerId;
+        bookReservationEntity.ReadyForPickupAt = bookReservation.ReadyForPickupAt;
         bookReservationEntity.ExpiresAt = bookReservation.ExpiresAt;
         bookReservationEntity.FulfilledAt = bookReservation.FulfilledAt;
     }

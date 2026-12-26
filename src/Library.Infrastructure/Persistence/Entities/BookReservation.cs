@@ -15,8 +15,11 @@ public class BookReservationEntity
     public Guid? CancellerId { get; set; }
     public UserEntity? Canceller { get; set; }
 
-    public DateTime? FulfilledAt { get; set; }
+    public DateTime? ReadyForPickupAt { get; set; }
     public DateTime? ExpiresAt { get; set; }
+
+    public DateTime? FulfilledAt { get; set; }
+    public BookBorrowingEntity? FulfilledByBorrowing { get; set; }
 
     public Guid BookCopyId { get; set; }
     public BookCopyEntity? BookCopy { get; set; }

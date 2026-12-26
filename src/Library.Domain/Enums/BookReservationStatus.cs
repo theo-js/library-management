@@ -4,6 +4,7 @@ public enum BookReservationStatus
 {
     Pending,
     Cancelled,
+    ReadyForPickup,
     Expired,
     Fulfilled,
 }

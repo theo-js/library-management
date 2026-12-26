@@ -1,4 +1,3 @@
-using Library.Application.Features.Books.Librarian.Commands.BookCopies.UpdateBookCopy;
 using Library.Http.Librarian.Api.Dtos.Requests;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;

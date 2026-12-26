@@ -197,6 +197,9 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.Property<DateTime?>("FulfilledAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("ReadyForPickupAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("RequestedAt")
                         .HasColumnType("datetime2");
 
@@ -503,8 +506,8 @@ namespace Library.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Library.Infrastructure.Persistence.Entities.BookReservationEntity", "Reservation")
-                        .WithMany()
-                        .HasForeignKey("ReservationId");
+                        .WithOne("FulfilledByBorrowing")
+                        .HasForeignKey("Library.Infrastructure.Persistence.Entities.BookBorrowingEntity", "ReservationId");
 
                     b.HasOne("Library.Infrastructure.Persistence.Identity.UserEntity", "UpdatedBy")
                         .WithMany()
@@ -688,6 +691,11 @@ namespace Library.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.BookEntity", b =>
                 {
                     b.Navigation("Copies");
+                });
+
+            modelBuilder.Entity("Library.Infrastructure.Persistence.Entities.BookReservationEntity", b =>
+                {
+                    b.Navigation("FulfilledByBorrowing");
                 });
 
             modelBuilder.Entity("Library.Infrastructure.Persistence.Identity.UserEntity", b =>
