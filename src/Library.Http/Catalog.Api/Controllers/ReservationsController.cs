@@ -1,5 +1,6 @@
 using Library.Application.Abstractions.Identity;
 using Library.Application.Common.Models;
+using Library.Application.Features.Books.Catalog.Commands.CancelReservation;
 using Library.Application.Features.Users.Dtos.BookReservationListItem;
 using Library.Application.Features.Users.Queries.GetUserReservationHistory;
 using MediatR;
@@ -31,4 +32,16 @@ public class ReservationsController(ISender sender, ICurrentUser currentUser) : 
             ),
             cancellationToken
         );
+
+    [HttpDelete]
+    [Route("{reservationId:Guid}")]
+    [Authorize]
+    public async Task<ActionResult> CancelReservation(
+        Guid reservationId,
+        CancellationToken cancellationToken
+    )
+    {
+        await sender.Send(new CancelReservationCommand(reservationId), cancellationToken);
+        return NoContent();
+    }
 }
