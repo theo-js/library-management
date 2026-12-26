@@ -91,7 +91,7 @@ public static class DependencyInjection
         app.UseAuthorization();
 
         if (app.Environment.IsDevelopment())
-            app.MapOpenApi();
+            app.MapOpenApi().AllowAnonymous();
 
         app.MapControllers();
 
