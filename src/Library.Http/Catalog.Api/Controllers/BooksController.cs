@@ -53,7 +53,7 @@ public class BooksController(ISender sender, ICurrentUser currentUser) : Control
     }
 
     [HttpPost]
-    [Route("{bookId:Guid}/submit-reservation")]
+    [Route("{bookId:Guid}/reservations")]
     [Authorize]
     public async Task<ActionResult<SubmitReservationResponse>> SubmitReservation(
         Guid bookId,
