@@ -29,8 +29,32 @@ public class BookReservationRepository(AppDbContext dbContext, TimeProvider time
             cancellationToken
         );
 
+    public async Task<BookReservation?> GetByIdAsync(
+        Guid reservationId,
+        CancellationToken cancellationToken
+    )
+    {
+        var reservationEntity = await dbContext.BookReservations.FindAsync(
+            reservationId,
+            cancellationToken
+        );
+        if (reservationEntity == null)
+            return null;
+        return reservationEntity.ToDomain();
+    }
+
     public void Add(BookReservation bookReservation)
     {
         dbContext.BookReservations.Add(bookReservation.ToPersistence());
+    }
+
+    public void Update(BookReservation bookReservation)
+    {
+        var reservationEntity =
+            dbContext.BookReservations.Local.FirstOrDefault(trackedReservation =>
+                trackedReservation.Id == bookReservation.Id
+            ) ?? throw new InvalidOperationException("Book reservation not tracked");
+
+        reservationEntity.UpdateFromDomain(bookReservation);
     }
 }

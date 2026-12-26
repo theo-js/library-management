@@ -1,5 +1,6 @@
 using Library.Domain.Common;
 using Library.Domain.Enums;
+using Library.Domain.Exceptions;
 
 namespace Library.Domain.Entities;
 
@@ -20,6 +21,15 @@ public class BookReservation
     public DateTime? ExpiresAt { get; private set; }
 
     public Guid BookCopyId { get; private set; }
+
+    public void Cancel(Guid cancellerId, DateTime utcNow)
+    {
+        if (GetStatus(utcNow) == BookReservationStatus.Cancelled)
+            throw new BookReservationAlreadyCancelledException();
+
+        CancelledAt = utcNow;
+        CancellerId = cancellerId;
+    }
 
     public BookReservationStatus GetStatus(DateTime utcNow)
     {

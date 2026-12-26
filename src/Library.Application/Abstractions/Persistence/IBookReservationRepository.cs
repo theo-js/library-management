@@ -10,5 +10,8 @@ public interface IBookReservationRepository
         CancellationToken cancellationToken
     );
 
+    Task<BookReservation?> GetByIdAsync(Guid reservationId, CancellationToken cancellationToken);
+
     void Add(BookReservation bookReservation);
+    void Update(BookReservation bookReservation);
 }

@@ -32,4 +32,18 @@ public static class BookReservationMapper
             ExpiresAt = bookReservation.ExpiresAt,
             FulfilledAt = bookReservation.FulfilledAt,
         };
+
+    public static void UpdateFromDomain(
+        this BookReservationEntity bookReservationEntity,
+        BookReservation bookReservation
+    )
+    {
+        bookReservationEntity.BookCopyId = bookReservation.BookCopyId;
+        bookReservationEntity.RequestedAt = bookReservation.RequestedAt;
+        bookReservationEntity.RequesterId = bookReservation.RequesterId;
+        bookReservationEntity.CancelledAt = bookReservation.CancelledAt;
+        bookReservationEntity.CancellerId = bookReservation.CancellerId;
+        bookReservationEntity.ExpiresAt = bookReservation.ExpiresAt;
+        bookReservationEntity.FulfilledAt = bookReservation.FulfilledAt;
+    }
 }

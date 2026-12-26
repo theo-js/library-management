@@ -1,5 +1,6 @@
 using Library.Application.Abstractions.Identity;
 using Library.Application.Common.Models;
+using Library.Application.Features.Books.Catalog.Commands.CancelReservation;
 using Library.Application.Features.Books.Catalog.Commands.SubmitReservation;
 using Library.Application.Features.Books.Catalog.Dtos;
 using Library.Application.Features.Books.Catalog.Queries.GetBookById;
@@ -63,4 +64,16 @@ public class BooksController(ISender sender, ICurrentUser currentUser) : Control
             new SubmitReservationCommand(bookId, (Guid)currentUser.UserId!),
             cancellationToken
         );
+
+    [HttpDelete]
+    [Route("reservations/{reservationId:Guid}")]
+    [Authorize]
+    public async Task<ActionResult> CancelReservation(
+        Guid reservationId,
+        CancellationToken cancellationToken
+    )
+    {
+        await sender.Send(new CancelReservationCommand(reservationId), cancellationToken);
+        return NoContent();
+    }
 }

@@ -44,6 +44,10 @@ public class ExceptionHandlingMiddleware(
                     StatusCodes.Status409Conflict,
                     "User already has a pending borrowing."
                 ),
+                BookReservationAlreadyCancelledException => (
+                    StatusCodes.Status409Conflict,
+                    "This reservation is already cancelled."
+                ),
                 DomainException => (
                     StatusCodes.Status422UnprocessableEntity,
                     "Business rule violation"
