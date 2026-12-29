@@ -34,7 +34,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: src/Library.Http/Library.Catalog.Api/Dockerfile
+          file: src/Library.Http/Catalog.Api/Dockerfile
           push: true
           tags: |
             ${{ env.IMAGE_NAME }}:latest
