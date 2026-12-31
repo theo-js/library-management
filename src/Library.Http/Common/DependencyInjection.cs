@@ -6,9 +6,11 @@ using Library.Http.Common.Objects.Headers;
 using Library.Infrastructure;
 using Library.Infrastructure.Persistence.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 
 namespace Library.Http.Common;
 
@@ -17,7 +19,8 @@ public static class DependencyInjection
     public static void AddCommonApiServices(
         this WebApplicationBuilder builder,
         Action<Microsoft.AspNetCore.Authorization.AuthorizationOptions>? configureAuthorization =
-            null
+            null,
+        bool requireAuthorizationByDefault = false
     )
     {
         builder
@@ -43,7 +46,57 @@ public static class DependencyInjection
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
             });
 
-        builder.Services.AddOpenApi();
+        builder.Services.AddOpenApi(options =>
+        {
+            // Declare JWT Bearer authentication mechanism
+            options.AddDocumentTransformer(
+                (document, context, cancellationToken) =>
+                {
+                    document.Components ??= new OpenApiComponents();
+
+                    document.Components.SecuritySchemes ??=
+                        new Dictionary<string, IOpenApiSecurityScheme>();
+
+                    document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
+                    {
+                        Type = SecuritySchemeType.Http,
+                        Scheme = "bearer",
+                        BearerFormat = "JWT",
+                        Description = "JWT Authorization",
+                    };
+
+                    return Task.CompletedTask;
+                }
+            );
+
+            // Declare auth only for protected endpoints
+            options.AddOperationTransformer(
+                (operation, context, cancellationToken) =>
+                {
+                    var metadata = context.Description.ActionDescriptor.EndpointMetadata;
+                    var allowsAnonymous = metadata.OfType<IAllowAnonymous>().Any();
+                    var hasAuthorize = metadata.OfType<IAuthorizeData>().Any();
+
+                    var requiresAuthorization =
+                        !allowsAnonymous && (requireAuthorizationByDefault || hasAuthorize);
+
+                    if (requiresAuthorization)
+                    {
+                        operation.Security ??= [];
+
+                        operation.Security.Add(
+                            new OpenApiSecurityRequirement
+                            {
+                                [new OpenApiSecuritySchemeReference("Bearer", context.Document)] =
+                                [],
+                            }
+                        );
+                    }
+
+                    return Task.CompletedTask;
+                }
+            );
+        });
 
         builder
             .Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
