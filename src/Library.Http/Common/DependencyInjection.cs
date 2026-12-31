@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.Json.Serialization;
 using Library.Http.Common.Authorization;
 using Library.Http.Common.Filters;
@@ -9,7 +8,6 @@ using Library.Infrastructure.Persistence.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Library.Http.Common;
@@ -26,16 +24,14 @@ public static class DependencyInjection
             .Services.AddInfrastructure(builder.Configuration)
             .AddCors(options =>
             {
-                if (builder.Environment.IsDevelopment())
+                options.AddDefaultPolicy(policy =>
                 {
-                    options.AddDefaultPolicy(policy =>
-                    {
-                        policy.AllowAnyOrigin();
-                        policy.AllowAnyHeader();
-                        policy.AllowAnyMethod();
-                        policy.WithExposedHeaders(PaginationHeaders.All);
-                    });
-                }
+                    // TODO: Set up CORS
+                    policy.AllowAnyOrigin();
+                    policy.AllowAnyHeader();
+                    policy.AllowAnyMethod();
+                    policy.WithExposedHeaders(PaginationHeaders.All);
+                });
             })
             .AddScoped<PaginationHeadersFilter>()
             .AddControllers(options =>
@@ -47,10 +43,7 @@ public static class DependencyInjection
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
             });
 
-        if (builder.Environment.IsDevelopment())
-        {
-            builder.Services.AddOpenApi();
-        }
+        builder.Services.AddOpenApi();
 
         builder
             .Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -90,8 +83,7 @@ public static class DependencyInjection
         app.UseAuthentication();
         app.UseAuthorization();
 
-        if (app.Environment.IsDevelopment())
-            app.MapOpenApi().AllowAnonymous();
+        app.MapOpenApi().AllowAnonymous();
 
         app.MapControllers();
 
