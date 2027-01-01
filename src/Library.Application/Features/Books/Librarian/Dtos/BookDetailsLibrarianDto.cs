@@ -8,6 +8,7 @@ public record class BookDetailsLibrarianDto(
     Guid Id,
     string Title,
     string Author,
+    string? Description,
     string IsbnNumber,
     IReadOnlyCollection<BookCopyDetailsLibrarianDto> Copies,
     int? YearOfRelease,
@@ -18,6 +19,7 @@ public record class BookDetailsLibrarianDto(
         new(
             Id: book.Id,
             Title: book.Title,
+            Description: book.Description,
             Author: book.Author,
             IsbnNumber: book.IsbnNumber.Value,
             Copies: [.. copies.Select(BookCopyDetailsLibrarianDto.From)],

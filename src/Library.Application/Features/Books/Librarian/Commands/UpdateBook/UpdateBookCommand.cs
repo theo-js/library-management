@@ -7,6 +7,7 @@ public record class UpdateBookCommand(
     Guid BookId,
     string Title,
     string Author,
+    string? Description,
     string IsbnNumber,
     int? YearOfRelease
 ) : IRequest
@@ -16,6 +17,7 @@ public record class UpdateBookCommand(
         {
             Title = Title,
             Author = Author,
+            Description = Description,
             IsbnNumber = IsbnNumber,
             YearOfRelease = YearOfRelease,
         };

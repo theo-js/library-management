@@ -6,6 +6,7 @@ public record class BookDetailsCatalogDto(
     Guid Id,
     string Title,
     string Author,
+    string? Description,
     string IsbnNumber,
     bool IsCurrentlyAvailable
 )
@@ -15,6 +16,7 @@ public record class BookDetailsCatalogDto(
             Id: book.Id,
             Title: book.Title,
             Author: book.Author,
+            Description: book.Description,
             IsbnNumber: book.IsbnNumber.Value,
             isCurrentlyAvailable
         );

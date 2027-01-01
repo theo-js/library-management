@@ -7,6 +7,7 @@ public record class BookListItemLibrarianDto(
     Guid Id,
     string Title,
     string Author,
+    string? Description,
     string IsbnNumber,
     BookStatus Status,
     int? YearOfRelease
@@ -17,6 +18,7 @@ public record class BookListItemLibrarianDto(
             Id: book.Id,
             Title: book.Title,
             Author: book.Author,
+            Description: book.Description,
             IsbnNumber: book.IsbnNumber.Value,
             book.Status,
             YearOfRelease: book.YearOfRelease?.Value ?? null

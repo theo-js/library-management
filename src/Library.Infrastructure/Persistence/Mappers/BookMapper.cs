@@ -13,6 +13,7 @@ public static class BookMapper
                 Author = bookEntity.Author,
                 IsbnNumber = bookEntity.IsbnNumber,
                 Title = bookEntity.Title,
+                Description = bookEntity.Description,
                 YearOfRelease = bookEntity.YearOfRelease,
                 Status = bookEntity.Status,
             }
@@ -25,6 +26,7 @@ public static class BookMapper
             Title = book.Title,
             Author = book.Author,
             IsbnNumber = book.IsbnNumber.Value,
+            Description = book.Description,
             YearOfRelease = book.YearOfRelease?.Value ?? null,
             Status = book.Status,
         };
@@ -37,6 +39,7 @@ public static class BookMapper
         bookEntity.Title = book.Title;
         bookEntity.Author = book.Author;
         bookEntity.IsbnNumber = book.IsbnNumber.Value;
+        bookEntity.Description = book.Description;
         bookEntity.YearOfRelease = book.YearOfRelease?.Value ?? null;
         bookEntity.Status = book.Status;
     }

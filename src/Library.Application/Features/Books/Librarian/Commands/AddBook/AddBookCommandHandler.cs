@@ -16,6 +16,7 @@ public class AddBookCommandHandler(IBookRepository bookRepository, IUnitOfWork u
             {
                 Author = command.Author,
                 Title = command.Title,
+                Description = command.Description,
                 IsbnNumber = command.IsbnNumber,
                 YearOfRelease = command.YearOfRelease,
             }

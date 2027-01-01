@@ -8,6 +8,7 @@ public class UpdateBookCommandValidator : AbstractValidator<UpdateBookCommand>
     {
         RuleFor(b => b.Title).NotEmpty();
         RuleFor(b => b.Author).NotEmpty();
+        RuleFor(b => b.Description).MaximumLength(1500);
         RuleFor(b => b.IsbnNumber).NotEmpty();
     }
 }

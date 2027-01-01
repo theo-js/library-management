@@ -140,6 +140,9 @@ namespace Library.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("DeletedByUserId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("IsbnNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
